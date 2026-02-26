@@ -40,25 +40,48 @@
   display: flex;
 }
 .sidebar {
-  width: 220px;
-  background: #f2f2f2;   /* açık gri */
+  width: 240px;
+  background: #eef3f7;   /* çok açık mavi-gri */
   padding: 20px;
-  min-height: 100vh;     /* tam boy */
-  background: #def0f5;
-color: rgb(1, 0, 0);
+  border-radius: 12px;
+}
+.sidebar__title {
+  margin-bottom: 15px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #2c3e50;
 }
 .sidebar__link {
-  display: block;         /* alt alta */
+  display: block;
+  padding: 12px 15px;
+  margin-bottom: 8px;
+  border-radius: 12px;
   text-decoration: none;
-  color: black;
-  padding: 8px 10px;
-  border-radius: 6px;
-  margin-bottom: 6px;
+  color: #5c6b7a;   /* yumuşak gri */
+  font-weight: 500;
 }
 .sidebar__link:hover {
-  background: #ddd;
+  background: #dde6f0;
 }
 .sidebar__link.is-active {
-  background: rgb(87, 97, 189);
-  color: white;
+  background: #d6e6ff;  /* açık mavi */
+  color: #2b5fd9;       /* koyu mavi yazı */
+  font-weight: 600;
+}
+.sidebar__card {
+  margin-top: 20px;
+  padding: 15px;
+  background: #e1e3e5;
+  border-radius: 12px;
+}
+
+.sidebar__cardTitle {
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 6px;
+  color: #2c3e50;
+}
+.sidebar__cardText {
+  font-size: 13px;
+  color: #6b7a8c;
 }
