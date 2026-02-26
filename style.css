@@ -85,3 +85,12 @@
   font-size: 13px;
   color: #6b7a8c;
 }
+.content {
+  flex: 1;   /* kalan alanı doldurur */
+}
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
