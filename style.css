@@ -1,40 +1,43 @@
-/* Üst bar siyah */
-.topbar {
+.topbar{
   display: flex;
   align-items: center;
-  justify-content: space-between;
   padding: 15px 20px;
   background: black;
 }
 
-/* Sol başlık */
-.brand {
+/* Logo */
+.brand{
   color: white;
   font-weight: bold;
+  margin-right: 25px; /* logo ile menü arası */
 }
 
-/* Menü linkleri */
-.topnav {
+/* Menü solda kalacak */
+.topnav{
   display: flex;
-  gap: 15px;
+  gap: 20px;
 }
 
-.topnav__link {
+/* Linkler */
+.topnav__link{
   text-decoration: none;
-  color: rgb(115, 114, 114);
+  color: #d3d3d3;
 }
 
-.topnav__link:hover {
-  color: lightgray;
+.topnav__link:hover{
+  color: white;
 }
 
-/* Bengisu baloncuk */
-.user__pill {
-  padding: 6px 14px;
-  border-radius: 20px;
+/* Bengisu en sağa */
+.user{
+  margin-left: auto;   /* 🔥 bunu buraya koyuyoruz */
+}
+
+.user__pill{
   background: gray;
   color: white;
-  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 20px;
 }
 .layout {
   display: flex;
