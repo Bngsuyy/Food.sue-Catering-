@@ -122,3 +122,8 @@
 .tableWrap{
   overflow-x: auto;
 }
+.card__image{
+  width: 100%;           /* kartın genişliğini kaplasın */
+  border-radius: 12px;
+  margin-top: 10px;
+}
