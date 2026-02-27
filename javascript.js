@@ -30,3 +30,13 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
 });
+document.addEventListener("DOMContentLoaded", () => {
+
+  const imageBtn = document.querySelector(".card__btn--third");
+  const image = document.querySelector(".card__image");
+
+  imageBtn.addEventListener("click", () => {
+    image.src = "indir2.jpeg";   // değiştirmek istediğin yeni resim
+  });
+
+});
