@@ -200,3 +200,6 @@ body{
 .card__btn:hover{
   opacity: 0.9;
 }
+.card {
+  text-align: center;
+}
