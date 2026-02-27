@@ -203,3 +203,9 @@ body{
 .card {
   text-align: center;
 }
+.card--active .card__title,
+.card--active .card__text {
+  font-family: "Courier New", monospace;
+  font-style: italic;
+  color: crimson;
+}
