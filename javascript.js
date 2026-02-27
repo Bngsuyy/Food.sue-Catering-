@@ -6,3 +6,27 @@ document.addEventListener("DOMContentLoaded", () => {
     firstCard.classList.toggle("card--active");
   });
 });
+document.addEventListener("DOMContentLoaded", () => {
+
+  const sortBtn = document.querySelector(".card__btn--second");
+
+  sortBtn.addEventListener("click", () => {
+
+    const table = document.querySelector(".dataTable tbody");
+    const rows = Array.from(table.querySelectorAll("tr"));
+
+    // Final sütununa göre küçükten büyüğe sırala
+    rows.sort((a, b) => {
+      const finalA = parseInt(a.children[3].innerText);
+      const finalB = parseInt(b.children[3].innerText);
+      return finalA - finalB;
+    });
+
+    // Eski satırları temizle
+    table.innerHTML = "";
+
+    // Sıralanmış satırları tekrar ekle
+    rows.forEach(row => table.appendChild(row));
+  });
+
+});
