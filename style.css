@@ -204,7 +204,8 @@ body{
   text-align: center;
 }
 .card--active .card__title,
-.card--active .card__text {
+.card--active .card__text,
+.card--active .badge {
   font-family: "Courier New", monospace;
   font-style: italic;
   color: crimson;
