@@ -1,12 +1,16 @@
 document.addEventListener("DOMContentLoaded", () => {
+
+  /* ================= FONT CHANGE ================= */
+
   const firstCard = document.querySelectorAll(".card")[0];
   const firstBtn = document.querySelector(".card__btn--first");
 
   firstBtn.addEventListener("click", () => {
     firstCard.classList.toggle("card--active");
   });
-});
-document.addEventListener("DOMContentLoaded", () => {
+
+
+  /* ================= TABLE SORT ================= */
 
   const sortBtn = document.querySelector(".card__btn--second");
 
@@ -15,28 +19,34 @@ document.addEventListener("DOMContentLoaded", () => {
     const table = document.querySelector(".dataTable tbody");
     const rows = Array.from(table.querySelectorAll("tr"));
 
-    // Final sütununa göre küçükten büyüğe sırala
     rows.sort((a, b) => {
       const finalA = parseInt(a.children[3].innerText);
       const finalB = parseInt(b.children[3].innerText);
       return finalA - finalB;
     });
 
-    // Eski satırları temizle
     table.innerHTML = "";
 
-    // Sıralanmış satırları tekrar ekle
     rows.forEach(row => table.appendChild(row));
   });
 
-});
-document.addEventListener("DOMContentLoaded", () => {
+
+  /* ================= IMAGE CHANGE ================= */
 
   const imageBtn = document.querySelector(".card__btn--third");
   const image = document.querySelector(".card__image");
 
+  let toggle = false;
+
   imageBtn.addEventListener("click", () => {
-    image.src = "indir2.jpeg";   // değiştirmek istediğin yeni resim
+
+    if(toggle){
+      image.src = "image_2.jpeg";
+    } else {
+      image.src = "image_2.jpg";
+    }
+
+    toggle = !toggle;
   });
 
 });
