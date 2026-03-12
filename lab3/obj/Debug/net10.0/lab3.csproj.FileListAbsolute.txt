@@ -96,3 +96,4 @@ C:\Users\gkbrk\Desktop\Git\Ceng382_25-26_202311086\lab3\obj\Debug\net10.0\refint
 C:\Users\gkbrk\Desktop\Git\Ceng382_25-26_202311086\lab3\obj\Debug\net10.0\lab3.pdb
 C:\Users\gkbrk\Desktop\Git\Ceng382_25-26_202311086\lab3\obj\Debug\net10.0\lab3.genruntimeconfig.cache
 C:\Users\gkbrk\Desktop\Git\Ceng382_25-26_202311086\lab3\obj\Debug\net10.0\ref\lab3.dll
+C:\Users\gkbrk\Desktop\Git\Ceng382_25-26_202311086\lab3\obj\Debug\net10.0\compressed\8y9icfopeb-{0}-pj568hix8b-pj568hix8b.gz

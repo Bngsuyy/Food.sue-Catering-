@@ -5,21 +5,16 @@ namespace lab3.Pages;
 
 public class IndexModel : PageModel
 {
-    public string [] StudentNames {get;set;} = {};
-    public int[] MidtermGrades {get;set;} = {};
-    public int[] FinalGrades{get;set;} = {};
-    public string[] LetterGrades{get;set;} = {};
+    public string[] StudentNames { get; set; } = {};
+    public int[] MidtermGrades { get; set; } = {};
+    public int[] FinalGrades { get; set; } = {};
+    public string[] LetterGrades { get; set; } = {};
 
-
-
-
-
-    public void OnGet() 
+    public void OnGet()
     {
-        StudentNames = new[] {"Ayşe", "Mehmet" , "Zeynep"};
-        MidtermGraddes = new[] { 70 , 55 , 90};
-        FinalGrades = new[] {80, 60, 75};
-
-        LetterGrades = new[] {"-", "-" , "-"};
+        StudentNames = new[] { "Ayşe", "Mehmet", "Zeynep" };
+        MidtermGrades = new[] { 70, 55, 90 };
+        FinalGrades = new[] { 80, 60, 75 };
+        LetterGrades = new[] { "-", "-", "-" };
     }
 }
