@@ -4,7 +4,39 @@
     ViewData["Title"] = "Home page";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<h2>Student Grade Table</h2>
+
+<button class="btn btn-primary mb-3">Calculate</button>
+
+<table class="table table-striped table-bordered">
+
+    <thead class="table-dark">
+        <tr>
+            <th>#</th>
+            <th>Student</th>
+            <th>Midterm</th>
+            <th>Final</th>
+            <th>Letter Grade</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @for (int i = 0; i < Model.StudentNames.Length; i++)
+        {
+            <tr>
+                <td>@(i+1)</td>
+                <td>@Model.StudentNames[i]</td>
+                <td>@Model.MidtermGrades[i]</td>
+                <td>@Model.FinalGrades[i]</td>
+                <td>@Model.LetterGrades[i]</td>
+            </tr>
+        }
+
+    </tbody>
+
+</table>
+
+<div class="alert alert-secondary">
+    Calculate: 40% Midterm + 60% Final
 </div>
