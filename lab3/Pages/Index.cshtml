@@ -4,6 +4,8 @@
     ViewData["Title"] = "Home page";
 }
 
+<link rel="stylesheet" href="/css/style_1.css">
+
 <h2>Student Grade Table</h2>
 
 <div class="mb-3 text-end">
@@ -40,4 +42,55 @@
 <div class="alert alert-secondary">
     Calculate: 40% Midterm + 60% Final
 </div>
-<script src="~/js/javascript.js"></script>
+
+<hr />
+
+<!-- ESKİ HTML SAYFAN BURADAN BAŞLIYOR -->
+
+<header class="topbar">
+    <div class="brand">CENG Web Demo</div>
+
+    <nav class="topnav">
+        <a class="topnav__link is-active" href="#">Anasayfa</a>
+        <a class="topnav__link" href="#">Duyurular</a>
+        <a class="topnav__link" href="#">Notlar</a>
+        <a class="topnav__link" href="#">İletişim</a>
+    </nav>
+
+    <div class="user">
+        <span class="user__pill">Bengisu</span>
+    </div>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <h2 class="sidebar__title">Menü</h2>
+    <a class="sidebar__link is-active">Dashboard</a>
+    <a class="sidebar__link">Ödevler</a>
+    <a class="sidebar__link">Kaynaklar</a>
+    <a class="sidebar__link">Ders Planı</a>
+    <a class="sidebar__link">Ayarlar</a>
+</aside>
+
+<main class="content">
+
+<section class="card">
+<h1 class="card__title">1. Hafta: HTML & CSS Sayfa İskeleti</h1>
+
+<p class="card__text">
+Bu örnekte üst menü, yan menü ve ortada tablo bulunuyor.
+</p>
+
+</section>
+
+<section class="card">
+<img src="/images/image_2.jpg" class="tableImage"/>
+</section>
+
+</main>
+
+</div>
+
+<script src="/js/javascript.js"></script>
+<script src="/js/javascript_1.js"></script>
