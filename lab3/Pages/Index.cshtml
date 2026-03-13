@@ -4,53 +4,12 @@
     ViewData["Title"] = "Home page";
 }
 
-<link rel="stylesheet" href="/css/style_1.css">
-
-<h2>Student Grade Table</h2>
-
-<div class="mb-3 text-end">
-    <button type="button" class="btn btn-primary" onclick="calculateGrades()">
-        Calculate
-    </button>
-</div>
-
-<table class="table table-striped table-bordered">
-    <thead class="table-dark">
-        <tr>
-            <th>#</th>
-            <th>Student</th>
-            <th>Midterm</th>
-            <th>Final</th>
-            <th>Letter Grade</th>
-        </tr>
-    </thead>
-
-    <tbody>
-        @for (int i = 0; i < Model.StudentNames.Length; i++)
-        {
-            <tr>
-                <td>@(i + 1)</td>
-                <td>@Model.StudentNames[i]</td>
-                <td class="midterm">@Model.MidtermGrades[i]</td>
-                <td class="final">@Model.FinalGrades[i]</td>
-                <td class="letter">@Model.LetterGrades[i]</td>
-            </tr>
-        }
-    </tbody>
-</table>
-
-<div class="alert alert-secondary">
-    Calculate: 40% Midterm + 60% Final
-</div>
-
-<hr />
-
-<!-- ESKİ HTML SAYFAN BURADAN BAŞLIYOR -->
+<link rel="stylesheet" href="~/css/mystyle.css" />
 
 <header class="topbar">
     <div class="brand">CENG Web Demo</div>
 
-    <nav class="topnav">
+    <nav class="topnav" aria-label="Üst Menü">
         <a class="topnav__link is-active" href="#">Anasayfa</a>
         <a class="topnav__link" href="#">Duyurular</a>
         <a class="topnav__link" href="#">Notlar</a>
@@ -63,34 +22,145 @@
 </header>
 
 <div class="layout">
+    <aside class="sidebar" aria-label="Yan Menü">
+        <h2 class="sidebar__title">Menü</h2>
+        <a class="sidebar__link is-active" href="#">Dashboard</a>
+        <a class="sidebar__link" href="#">Ödevler</a>
+        <a class="sidebar__link" href="#">Kaynaklar</a>
+        <a class="sidebar__link" href="#">Ders Planı</a>
+        <a class="sidebar__link" href="#">Ayarlar</a>
 
-<aside class="sidebar">
-    <h2 class="sidebar__title">Menü</h2>
-    <a class="sidebar__link is-active">Dashboard</a>
-    <a class="sidebar__link">Ödevler</a>
-    <a class="sidebar__link">Kaynaklar</a>
-    <a class="sidebar__link">Ders Planı</a>
-    <a class="sidebar__link">Ayarlar</a>
-</aside>
+        <div class="sidebar__card">
+            <h3 class="sidebar__cardTitle">İpucu</h3>
+            <p class="sidebar__cardText">
+                Bu sayfa: header + aside + main düzenini gösterir.
+            </p>
+        </div>
+    </aside>
 
-<main class="content">
+    <main class="content">
+        <section class="card firstCard">
+            <h1 class="card__title">1. Hafta: HTML & CSS Sayfa İskeleti</h1>
+            <p class="card__text">
+                Bu örnekte üst menü, yan menü ve ortada kartlar yapısı bulunuyor.
+            </p>
 
-<section class="card">
-<h1 class="card__title">1. Hafta: HTML & CSS Sayfa İskeleti</h1>
+            <div class="badges">
+                <span class="badge">HTML Semantik</span>
+                <span class="badge">Flexbox</span>
+                <span class="badge">Tablo</span>
+                <span class="badge">Hover</span>
+            </div>
 
-<p class="card__text">
-Bu örnekte üst menü, yan menü ve ortada tablo bulunuyor.
-</p>
+            <button class="card__button card__btn--first" type="button">
+                Change Font
+            </button>
+        </section>
 
-</section>
+        <section class="card">
+            <h2 class="card__subtitle">Örnek Veri Tablosu (3 x 5)</h2>
 
-<section class="card">
-<img src="/images/image_2.jpg" class="tableImage"/>
-</section>
+            <div class="tableWrap">
+                <table class="dataTable">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Öğrenci</th>
+                            <th>Vize</th>
+                            <th>Final</th>
+                            <th>Harf</th>
+                        </tr>
+                    </thead>
 
-</main>
+                    <tbody>
+                        @for (int i = 0; i < Model.StudentNames.Length; i++)
+                        {
+                            <tr>
+                                <td>@(i + 1)</td>
+                                <td>@Model.StudentNames[i]</td>
+                                <td class="midterm">@Model.MidtermGrades[i]</td>
+                                <td class="final">@Model.FinalGrades[i]</td>
+                                <td class="letter">@Model.LetterGrades[i]</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
 
+            <p class="muted">
+                Not: Bu tablo 3 satır ve 5 sütun içerir.
+            </p>
+
+            <button class="card__button" type="button" onclick="calculateGrades()">
+                Calculate Grades
+            </button>
+
+            <button class="card__button card__btn--second" type="button">
+                Sort
+            </button>
+        </section>
+
+        <section class="card">
+            <h2 class="card__subtitle">Student Grade Table</h2>
+
+            <div class="tableWrap">
+                <div class="mb-3 text-end">
+                    <button type="button" class="card__button" onclick="calculateGrades()">
+                        Calculate
+                    </button>
+                </div>
+
+                <table class="dataTable">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Student</th>
+                            <th>Midterm</th>
+                            <th>Final</th>
+                            <th>Letter Grade</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @for (int i = 0; i < Model.StudentNames.Length; i++)
+                        {
+                            <tr>
+                                <td>@(i + 1)</td>
+                                <td>@Model.StudentNames[i]</td>
+                                <td class="midterm">@Model.MidtermGrades[i]</td>
+                                <td class="final">@Model.FinalGrades[i]</td>
+                                <td class="letter">@Model.LetterGrades[i]</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="muted">
+                Calculate: 40% Midterm + 60% Final
+            </p>
+        </section>
+
+        <section class="card card--tracking" id="star-card">
+            <div class="card__glow"></div>
+            <div id="star">⭐</div>
+            <div id="sparks"></div>
+            <h2 class="card__title">Mouse Takip Eden Animasyon</h2>
+            <p class="card__text">
+                Kartın üzerine mouse'u getir ve ışık animasyonunun takip ettiğini gör.
+            </p>
+        </section>
+
+        <section class="card">
+            <img src="~/images/image_2.jpg" alt="Kedi" class="card__image" />
+            <button class="card__button card__btn--third" type="button">
+                Change Image
+            </button>
+        </section>
+    </main>
 </div>
 
-<script src="/js/javascript.js"></script>
-<script src="/js/javascript_1.js"></script>
+@section Scripts {
+    <script src="~/js/javascript.js"></script>
+    <script src="~/js/javascript_1.js"></script>
+}
