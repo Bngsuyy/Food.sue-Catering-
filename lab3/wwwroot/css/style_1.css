@@ -229,22 +229,41 @@ body{
 
 /* ================= BUTTON ================= */
 
-.card__btn{
-  display:block;
-  margin:20px auto 0;
-  padding:10px 18px;
-  border-radius:8px;
-  background:#111;
-  color:white;
-  font-weight:500;
-  transition:all .2s ease;
+.card__button{
+    display:inline-block;
+    padding:10px 18px;
+    border-radius:8px;
+    background:#111;
+    color:white;
+    font-weight:500;
+    border:none;
+    cursor:pointer;
+    transition:all .2s ease;
+    margin-top:15px;
 }
 
-.card__btn:hover{
-  transform:translateY(-1px);
-  box-shadow:0 6px 14px rgba(0,0,0,0.15);
+.card__button:hover{
+    transform:translateY(-1px);
+    box-shadow:0 6px 14px rgba(0,0,0,0.15);
 }
-
+.button-right{
+    display:flex;
+    justify-content:flex-end;
+    margin-bottom:16px;
+}
+.button-center{
+    display:flex;
+    justify-content:center;
+}
+.infoBox{
+    margin-top:16px;
+    padding:12px 16px;
+    background:#f1f3f5;
+    border-radius:10px;
+    font-size:14px;
+    color:#444;
+    border-left:4px solid #616161;
+}
 
 /* ================= FOOTER ================= */
 

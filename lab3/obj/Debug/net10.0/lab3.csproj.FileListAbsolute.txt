@@ -97,5 +97,5 @@ C:\Users\gkbrk\Desktop\Git\Ceng382_25-26_202311086\lab3\obj\Debug\net10.0\lab3.p
 C:\Users\gkbrk\Desktop\Git\Ceng382_25-26_202311086\lab3\obj\Debug\net10.0\lab3.genruntimeconfig.cache
 C:\Users\gkbrk\Desktop\Git\Ceng382_25-26_202311086\lab3\obj\Debug\net10.0\ref\lab3.dll
 C:\Users\gkbrk\Desktop\Git\Ceng382_25-26_202311086\lab3\obj\Debug\net10.0\compressed\8y9icfopeb-{0}-3c852nbgzw-3c852nbgzw.gz
-C:\Users\gkbrk\Desktop\Git\Ceng382_25-26_202311086\lab3\obj\Debug\net10.0\compressed\65t0rp1p49-{0}-0pajvod12u-0pajvod12u.gz
 C:\Users\gkbrk\Desktop\Git\Ceng382_25-26_202311086\lab3\obj\Debug\net10.0\compressed\gbnlie2yms-{0}-cm02dgop21-cm02dgop21.gz
+C:\Users\gkbrk\Desktop\Git\Ceng382_25-26_202311086\lab3\obj\Debug\net10.0\compressed\65t0rp1p49-{0}-ud5bw8d6n0-ud5bw8d6n0.gz

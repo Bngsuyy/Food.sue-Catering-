@@ -51,10 +51,11 @@
                 <span class="badge">Tablo</span>
                 <span class="badge">Hover</span>
             </div>
-
+            <div class="button-center">
             <button class="card__button card__btn--first" type="button">
                 Change Font
             </button>
+            </div>
         </section>
 
         <section class="card">
@@ -91,13 +92,12 @@
                 Not: Bu tablo 3 satır ve 5 sütun içerir.
             </p>
 
-            <button class="card__button" type="button" onclick="calculateGrades()">
-                Calculate Grades
-            </button>
 
-            <button class="card__button card__btn--second" type="button">
-                Sort
-            </button>
+           <div class="button-center">
+    <button class="card__button card__btn--second" type="button">
+        Sort
+    </button>
+</div>
         </section>
 
         <section class="card">
@@ -106,7 +106,7 @@
             <div class="tableWrap">
                 <div class="mb-3 text-end">
                     <button type="button" class="card__button" onclick="calculateGrades()">
-                        Calculate
+                        Calculate Grades
                     </button>
                 </div>
 
@@ -136,26 +136,30 @@
                 </table>
             </div>
 
-            <p class="muted">
-                Calculate: 40% Midterm + 60% Final
-            </p>
+            <div class="infoBox">
+    <strong>Calculate:</strong> 40% Midterm + 60% Final
+</div>
         </section>
 
         <section class="card card--tracking" id="star-card">
             <div class="card__glow"></div>
             <div id="star">⭐</div>
             <div id="sparks"></div>
-            <h2 class="card__title">Mouse Takip Eden Animasyon</h2>
+            <h2 class="card__title">
+                
+
+            </h2>
             <p class="card__text">
-                Kartın üzerine mouse'u getir ve ışık animasyonunun takip ettiğini gör.
             </p>
         </section>
 
         <section class="card">
             <img src="~/images/image_2.jpg" alt="Kedi" class="card__image" />
-            <button class="card__button card__btn--third" type="button">
-                Change Image
-            </button>
+            <div class="button-center">
+    <button class="card__button card__btn--second" type="button">
+        Change İmage
+    </button>
+</div>
         </section>
     </main>
 </div>
