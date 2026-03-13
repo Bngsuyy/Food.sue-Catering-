@@ -41,9 +41,9 @@ document.addEventListener("DOMContentLoaded", () => {
   imageBtn.addEventListener("click", () => {
 
     if(toggle){
-      image.src = "image_2.jpeg";
+      image.src = "/images/image_2.jpeg";
     } else {
-      image.src = "image_2.jpg";
+      image.src = "/images/image_2.jpg";
     }
 
     toggle = !toggle;

@@ -39,7 +39,7 @@
     </aside>
 
     <main class="content">
-        <section class="card firstCard">
+        <section class="card firstCard" id="fontCard">
             <h1 class="card__title">1. Hafta: HTML & CSS Sayfa İskeleti</h1>
             <p class="card__text">
                 Bu örnekte üst menü, yan menü ve ortada kartlar yapısı bulunuyor.
@@ -52,16 +52,18 @@
                 <span class="badge">Hover</span>
             </div>
 
-            <button class="card__button card__btn--first" type="button">
-                Change Font
-            </button>
+            <div class="button-center">
+                <button class="card__button card__btn--first" type="button" onclick="changeFont()">
+                    Change Font
+                </button>
+            </div>
         </section>
 
         <section class="card">
             <h2 class="card__subtitle">Örnek Veri Tablosu (3 x 5)</h2>
 
             <div class="tableWrap">
-                <table class="dataTable">
+                <table class="dataTable" id="sampleTable">
                     <thead>
                         <tr>
                             <th>#</th>
@@ -91,26 +93,24 @@
                 Not: Bu tablo 3 satır ve 5 sütun içerir.
             </p>
 
-            <button class="card__button" type="button" onclick="calculateGrades()">
-                Calculate Grades
-            </button>
-
-            <button class="card__button card__btn--second" type="button">
-                Sort
-            </button>
+            <div class="button-center">
+                <button class="card__button card__btn--second" type="button" onclick="sortTable()">
+                    Sort
+                </button>
+            </div>
         </section>
 
         <section class="card">
             <h2 class="card__subtitle">Student Grade Table</h2>
 
             <div class="tableWrap">
-                <div class="mb-3 text-end">
+                <div class="button-right">
                     <button type="button" class="card__button" onclick="calculateGrades()">
-                        Calculate
+                        Calculate Grades
                     </button>
                 </div>
 
-                <table class="dataTable">
+                <table class="dataTable" id="gradeTable">
                     <thead>
                         <tr>
                             <th>#</th>
@@ -136,26 +136,29 @@
                 </table>
             </div>
 
-            <p class="muted">
-                Calculate: 40% Midterm + 60% Final
-            </p>
+            <div class="infoBox">
+                <strong>Calculate:</strong> 40% Midterm + 60% Final
+            </div>
         </section>
 
         <section class="card card--tracking" id="star-card">
             <div class="card__glow"></div>
             <div id="star">⭐</div>
             <div id="sparks"></div>
-            <h2 class="card__title">Mouse Takip Eden Animasyon</h2>
+
+            <h2 class="card__title">Fun Fact</h2>
             <p class="card__text">
-                Kartın üzerine mouse'u getir ve ışık animasyonunun takip ettiğini gör.
             </p>
         </section>
 
         <section class="card">
-            <img src="~/images/image_2.jpg" alt="Kedi" class="card__image" />
-            <button class="card__button card__btn--third" type="button">
-                Change Image
-            </button>
+            <img src="~/images/image_2.jpg" alt="Kedi" class="card__image" id="catImage" />
+
+            <div class="button-center">
+                <button class="card__button card__btn--third" type="button" onclick="changeImage()">
+                    Change Image
+                </button>
+            </div>
         </section>
     </main>
 </div>
