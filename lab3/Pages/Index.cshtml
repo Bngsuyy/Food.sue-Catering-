@@ -36,10 +36,16 @@
                 Bu sayfa: header + aside + main düzenini gösterir.
             </p>
         </div>
+        <div class="sidebar__card">
+     <h3 class="sidebar__cardTitle">FUN FACT</h3>
+    <p class="sidebar__cardText">
+    n JavaScript there is a well-known quirk: the expression typeof null returns "object". In reality, null is not an object. This behavior comes from an implementation mistake in the very early versions of JavaScript. Over time, however, a huge amount of existing web code ended up relying on this behavior, directly or indirectly. Changing it would break many websites, so the language designers decided to keep it for backward compatibility. Because of that, it looks like a bug, but today it is intentionally preserved as part of how JavaScript works.
+  </p>
+</div>
     </aside>
 
     <main class="content">
-        <section class="card firstCard" id="fontCard">
+        <section class="card firstCard">
             <h1 class="card__title">1. Hafta: HTML & CSS Sayfa İskeleti</h1>
             <p class="card__text">
                 Bu örnekte üst menü, yan menü ve ortada kartlar yapısı bulunuyor.
@@ -51,11 +57,10 @@
                 <span class="badge">Tablo</span>
                 <span class="badge">Hover</span>
             </div>
-
             <div class="button-center">
-                <button class="card__button card__btn--first" type="button" onclick="changeFont()">
-                    Change Font
-                </button>
+            <button class="card__button card__btn--first" type="button">
+                Change Font
+            </button>
             </div>
         </section>
 
@@ -63,7 +68,7 @@
             <h2 class="card__subtitle">Örnek Veri Tablosu (3 x 5)</h2>
 
             <div class="tableWrap">
-                <table class="dataTable" id="sampleTable">
+                <table class="dataTable">
                     <thead>
                         <tr>
                             <th>#</th>
@@ -93,24 +98,25 @@
                 Not: Bu tablo 3 satır ve 5 sütun içerir.
             </p>
 
-            <div class="button-center">
-                <button class="card__button card__btn--second" type="button" onclick="sortTable()">
-                    Sort
-                </button>
-            </div>
+
+           <div class="button-center">
+    <button class="card__button card__btn--second" type="button">
+        Sort
+    </button>
+</div>
         </section>
 
         <section class="card">
             <h2 class="card__subtitle">Student Grade Table</h2>
 
             <div class="tableWrap">
-                <div class="button-right">
+                <div class="mb-3 text-end">
                     <button type="button" class="card__button" onclick="calculateGrades()">
                         Calculate Grades
                     </button>
                 </div>
 
-                <table class="dataTable" id="gradeTable">
+                <table class="dataTable">
                     <thead>
                         <tr>
                             <th>#</th>
@@ -137,28 +143,29 @@
             </div>
 
             <div class="infoBox">
-                <strong>Calculate:</strong> 40% Midterm + 60% Final
-            </div>
+    <strong>Calculate:</strong> 40% Midterm + 60% Final
+</div>
         </section>
 
         <section class="card card--tracking" id="star-card">
             <div class="card__glow"></div>
             <div id="star">⭐</div>
             <div id="sparks"></div>
+            <h2 class="card__title">
+                
 
-            <h2 class="card__title">Fun Fact</h2>
+            </h2>
             <p class="card__text">
             </p>
         </section>
 
         <section class="card">
-            <img src="~/images/image_2.jpg" alt="Kedi" class="card__image" id="catImage" />
-
+            <img src="~/images/image_2.jpg" alt="Kedi" class="card__image" />
             <div class="button-center">
-                <button class="card__button card__btn--third" type="button" onclick="changeImage()">
-                    Change Image
-                </button>
-            </div>
+    <button class="card__button card__btn--third" type="button">
+        Change İmage
+    </button>
+</div>
         </section>
     </main>
 </div>
