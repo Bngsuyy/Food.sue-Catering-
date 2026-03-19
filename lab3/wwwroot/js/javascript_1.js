@@ -38,16 +38,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let toggle = false;
 
-  imageBtn.addEventListener("click", () => {
+const basePath = image.src.substring(0, image.src.lastIndexOf("/") + 1);
 
-    if(toggle){
-      image.src = "/images/image_2.jpeg";
-    } else {
-      image.src = "/images/image_2.jpg";
-    }
-
+imageBtn.addEventListener("click", () => {
+    image.src = toggle
+        ? basePath + "image_2.jpeg"
+        : basePath + "image_2.jpg";
     toggle = !toggle;
-  });
+});
 
 });
   /* ================= STAR + SPARK TRAIL (CARD ONLY) ================= */
