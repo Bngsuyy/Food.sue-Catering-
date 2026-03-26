@@ -1,5 +1,8 @@
 ﻿@page
 @model IndexModel
+@using lab3.Models
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<AppUser> SignInManager
 @{
     ViewData["Title"] = "Home page";
 }
@@ -16,8 +19,15 @@
         <a class="topnav__link" href="#">İletişim</a>
     </nav>
 
-    <div class="user">
-        <span class="user__pill">Bengisu</span>
+       <div class="user">
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <span class="user__pill">@User.Identity?.Name</span>
+    }
+    else
+    {
+        <span class="user__pill">Guest</span>
+    }
     </div>
 </header>
 

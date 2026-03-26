@@ -1,67 +1,76 @@
 ﻿@page
 @model lab3.Pages.Account.RegisterModel
-@{ Layout = null; }
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-    <meta charset="utf-8" />
-    <title>Kayit Ol</title>
-    <link rel="stylesheet" href="~/css/style_1.css" />
-    <link rel="stylesheet" href="~/css/auth.css" />
-</head>
-<body class="auth-body">
-<div class="auth-wrapper"><div class="auth-card">
-    <div class="auth-logo">CENG Web Demo</div>
-    <h1 class="auth-title">Kayit Ol</h1>
-    <form method="post" enctype="multipart/form-data">
-        @Html.AntiForgeryToken()
-        <div asp-validation-summary="ModelOnly" class="auth-alert auth-alert--error"></div>
-        <div class="auth-field">
-            <label class="auth-label">Kullanici Adi</label>
-            <input asp-for="Input.UserName" class="auth-input" placeholder="kullanici adi" />
-            <span asp-validation-for="Input.UserName" class="auth-validation"></span>
+@{
+    ViewData["Title"] = "Register";
+}
+
+<link rel="stylesheet" href="~/css/register.css" />
+
+<div class="register-page">
+    <div class="register-card">
+        <div class="register-header">
+            <div class="register-brand">CENG WEB DEMO</div>
+            <h1>Kayıt Ol</h1>
+            <p>Yeni hesap oluştur ve sisteme katıl.</p>
         </div>
-        <div class="auth-field">
-            <label class="auth-label">Ad</label>
-            <input asp-for="Input.FirstName" class="auth-input" placeholder="adiniz" />
-        </div>
-        <div class="auth-field">
-            <label class="auth-label">Soyad</label>
-            <input asp-for="Input.LastName" class="auth-input" placeholder="soyadiniz" />
-        </div>
-        <div class="auth-field">
-            <label class="auth-label">E-posta</label>
-            <input asp-for="Input.Email" class="auth-input" placeholder="email@ornek.com" />
-            <span asp-validation-for="Input.Email" class="auth-validation"></span>
-        </div>
-        <div class="auth-field">
-            <label class="auth-label">Sifre</label>
-            <div class="auth-input-wrap">
-                <input asp-for="Input.Password" class="auth-input" placeholder="en az 6 karakter" oninput="checkStrength(this.value)" />
-                <button type="button" class="auth-eye" onclick="togglePwd('Input_Password',this)">ğŸ‘</button>
+
+        <form method="post" enctype="multipart/form-data" class="register-form">
+            <div asp-validation-summary="ModelOnly" class="text-danger validation-summary"></div>
+
+            <div class="form-group">
+                <label asp-for="Input.UserName">Kullanıcı Adı</label>
+                <input asp-for="Input.UserName" class="form-input" placeholder="kullanici adi" />
+                <span asp-validation-for="Input.UserName" class="text-danger"></span>
             </div>
-            <div class="auth-strength"><div class="auth-strength__bar" id="sbar"></div></div>
-            <span class="auth-strength__label" id="slabel"></span>
-            <span asp-validation-for="Input.Password" class="auth-validation"></span>
-        </div>
-        <div class="auth-field">
-            <label class="auth-label">Sifre Tekrar</label>
-            <div class="auth-input-wrap">
-                <input asp-for="Input.ConfirmPassword" class="auth-input" placeholder="sifreyi tekrarlayin" />
-                <button type="button" class="auth-eye" onclick="togglePwd('Input_ConfirmPassword',this)">ğŸ‘</button>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label asp-for="Input.FirstName">Ad</label>
+                    <input asp-for="Input.FirstName" class="form-input" placeholder="adınız" />
+                    <span asp-validation-for="Input.FirstName" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Input.LastName">Soyad</label>
+                    <input asp-for="Input.LastName" class="form-input" placeholder="soyadınız" />
+                    <span asp-validation-for="Input.LastName" class="text-danger"></span>
+                </div>
             </div>
-            <span asp-validation-for="Input.ConfirmPassword" class="auth-validation"></span>
-        </div>
-        <div class="auth-field">
-            <label class="auth-label">Profil FotografÄ±</label>
-            <input asp-for="Input.ProfilePhoto" type="file" class="auth-input auth-input--file" accept="image/jpeg,image/png,image/webp" />
-        </div>
-        <button class="auth-btn" type="submit">Kayit Ol</button>
-    </form>
-    <p class="auth-switch">Zaten hesabin var mi? <a class="auth-link" asp-page="/Account/Login">Giris Yap</a></p>
-</div></div>
-<script>
-function togglePwd(id,btn){const i=document.getElementById(id);i.type=i.type==="password"?"text":"password";btn.textContent=i.type==="password"?"ğŸ‘":"ğŸ™ˆ";}
-function checkStrength(v){let s=0;if(v.length>=6)s++;if(v.length>=10)s++;if(/[A-Z]/.test(v))s++;if(/[0-9]/.test(v))s++;if(/[^A-Za-z0-9]/.test(v))s++;const l=[{l:"",c:"#e0e0e0",w:"0%"},{l:"Cok Zayif",c:"#e74c3c",w:"20%"},{l:"Zayif",c:"#e67e22",w:"40%"},{l:"Orta",c:"#f1c40f",w:"60%"},{l:"Guclu",c:"#2ecc71",w:"80%"},{l:"Cok Guclu",c:"#27ae60",w:"100%"}][s]||{l:"",c:"#e0e0e0",w:"0%"};const b=document.getElementById("sbar");b.style.width=l.w;b.style.background=l.c;const lb=document.getElementById("slabel");lb.textContent=l.l;lb.style.color=l.c;}
-</script>
-</body></html>
+
+            <div class="form-group">
+                <label asp-for="Input.Email">E-posta</label>
+                <input asp-for="Input.Email" class="form-input" placeholder="email@ornek.com" />
+                <span asp-validation-for="Input.Email" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Input.Password">Şifre</label>
+                <input asp-for="Input.Password" class="form-input" type="password" placeholder="en az 6 karakter" />
+                <span asp-validation-for="Input.Password" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Input.ConfirmPassword">Şifre Tekrar</label>
+                <input asp-for="Input.ConfirmPassword" class="form-input" type="password" placeholder="şifreyi tekrarlayın" />
+                <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Input.ProfilePhoto">Profil Fotoğrafı</label>
+                <input asp-for="Input.ProfilePhoto" type="file" class="form-file" />
+                <span asp-validation-for="Input.ProfilePhoto" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="register-btn">Kayıt Ol</button>
+
+            <div class="register-footer">
+                Zaten hesabın var mı?
+                <a asp-page="/Account/Login">Giriş Yap</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
