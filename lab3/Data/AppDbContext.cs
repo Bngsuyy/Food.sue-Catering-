@@ -14,10 +14,6 @@ namespace lab3.Data
         {
             base.OnModelCreating(builder);
 
-            builder.Entity<AppUser>()
-                   .Property(u => u.ProfilePhoto)
-                   .HasColumnType("varbinary(max)");
-
             builder.Entity<ImageModel>()
                    .Property(i => i.Data)
                    .HasColumnType("varbinary(max)");

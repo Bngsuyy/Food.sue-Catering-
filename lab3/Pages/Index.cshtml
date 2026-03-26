@@ -19,15 +19,15 @@
         <a class="topnav__link" href="#">İletişim</a>
     </nav>
 
-       <div class="user">
-    @if (SignInManager.IsSignedIn(User))
-    {
-        <span class="user__pill">@User.Identity?.Name</span>
-    }
-    else
-    {
-        <span class="user__pill">Guest</span>
-    }
+    <div class="user">
+        @if (SignInManager.IsSignedIn(User))
+        {
+            <span class="user__pill">@User.Identity?.Name</span>
+        }
+        else
+        {
+            <span class="user__pill">Guest</span>
+        }
     </div>
 </header>
 
@@ -47,20 +47,59 @@
             </p>
         </div>
         <div class="sidebar__card">
-     <h3 class="sidebar__cardTitle">FUN FACT</h3>
-    <p class="sidebar__cardText">
-   JavaScript includes a long-standing historical quirk: the expression typeof null returns "object", even though null is not actually an object. This behavior originates from an implementation mistake in the very early versions of the language. Over time, however, a vast amount of existing web code came to rely on this behavior, either directly or indirectly. Changing it today would break many websites, so language designers have chosen to preserve it for the sake of backward compatibility. As a result, although it appears to be a bug, it is now intentionally maintained as part of JavaScript’s design.
-  </p>
-</div>
+            <h3 class="sidebar__cardTitle">FUN FACT</h3>
+            <p class="sidebar__cardText">
+                JavaScript includes a long-standing historical quirk: the expression typeof null returns "object",
+                even though null is not actually an object. This behavior originates from an implementation mistake
+                in the very early versions of the language. Over time, however, a vast amount of existing web code
+                came to rely on this behavior, either directly or indirectly. Changing it today would break many
+                websites, so language designers have chosen to preserve it for the sake of backward compatibility.
+                As a result, although it appears to be a bug, it is now intentionally maintained as part of
+                JavaScript's design.
+            </p>
+        </div>
     </aside>
 
+    
     <main class="content">
+        <div class="card mt-4 p-4 users-card">
+            <h3 class="users-card__title">
+                <span>👥</span> Kayıtlı Kullanıcılar
+            </h3>
+
+        
+<div class="users-grid" style="display:flex;flex-direction:row;flex-wrap:wrap;gap:12px;margin-top:12px;">
+    @foreach (var user in Model.Users)
+    {
+        <div style="display:flex;flex-direction:row;align-items:center;gap:12px;padding:10px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;">
+            @if (!string.IsNullOrEmpty(user.ProfilePhotoPath))
+            {
+                <img src="@user.ProfilePhotoPath"
+                     alt="@user.UserName"
+                     style="width:48px;height:48px;min-width:48px;max-width:48px;border-radius:50%;object-fit:cover;"
+                     onerror="this.outerHTML='<div style=\'width:48px;height:48px;min-width:48px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:white;display:flex;align-items:center;justify-content:center;font-weight:700;\'>@(user.FirstName?.Length > 0 ? user.FirstName[0] : '?')@(user.LastName?.Length > 0 ? user.LastName[0] : '?')</div>'" />
+            }
+            else
+            {
+                <div style="width:48px;height:48px;min-width:48px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:white;display:flex;align-items:center;justify-content:center;font-weight:700;">
+                    @(user.FirstName?.Length > 0 ? user.FirstName[0] : '?')@(user.LastName?.Length > 0 ? user.LastName[0] : '?')
+                </div>
+            }
+            <div style="display:flex;flex-direction:column;">
+                <span style="font-weight:600;font-size:.9rem;color:#1e293b;">@user.FirstName @user.LastName</span>
+                <span style="font-size:.78rem;color:#64748b;">@user.Email</span>
+            </div>
+        </div>
+    }
+</div>
+
+</div> 
+   
         <section class="card firstCard">
             <h1 class="card__title">1. Hafta: HTML & CSS Sayfa İskeleti</h1>
             <p class="card__text">
                 Bu örnekte üst menü, yan menü ve ortada kartlar yapısı bulunuyor.
             </p>
-
             <div class="badges">
                 <span class="badge">HTML Semantik</span>
                 <span class="badge">Flexbox</span>
@@ -68,15 +107,14 @@
                 <span class="badge">Hover</span>
             </div>
             <div class="button-center">
-            <button class="card__button card__btn--first" type="button">
-                Change Font
-            </button>
+                <button class="card__button card__btn--first" type="button">
+                    Change Font
+                </button>
             </div>
         </section>
 
         <section class="card">
             <h2 class="card__subtitle">Örnek Veri Tablosu (3 x 5)</h2>
-
             <div class="tableWrap">
                 <table class="dataTable">
                     <thead>
@@ -88,7 +126,6 @@
                             <th>Harf</th>
                         </tr>
                     </thead>
-
                     <tbody>
                         @for (int i = 0; i < Model.StudentNames.Length; i++)
                         {
@@ -103,29 +140,20 @@
                     </tbody>
                 </table>
             </div>
-
-            <p class="muted">
-                Not: Bu tablo 3 satır ve 5 sütun içerir.
-            </p>
-
-
-           <div class="button-center">
-    <button class="card__button card__btn--second" type="button">
-        Sort
-    </button>
-</div>
+            <p class="muted">Not: Bu tablo 3 satır ve 5 sütun içerir.</p>
+            <div class="button-center">
+                <button class="card__button card__btn--second" type="button">Sort</button>
+            </div>
         </section>
 
         <section class="card">
             <h2 class="card__subtitle">Student Grade Table</h2>
-
             <div class="tableWrap">
                 <div class="mb-3 text-end">
                     <button type="button" class="card__button" onclick="calculateGrades()">
                         Calculate Grades
                     </button>
                 </div>
-
                 <table class="dataTable">
                     <thead>
                         <tr>
@@ -136,7 +164,6 @@
                             <th>Letter Grade</th>
                         </tr>
                     </thead>
-
                     <tbody>
                         @for (int i = 0; i < Model.StudentNames.Length; i++)
                         {
@@ -151,39 +178,35 @@
                     </tbody>
                 </table>
             </div>
-
             <div class="infoBox">
-    <strong>Calculate:</strong> 40% Midterm + 60% Final
-</div>
+                <strong>Calculate:</strong> 40% Midterm + 60% Final
+            </div>
         </section>
 
         <section class="card card--tracking" id="star-card">
             <div class="card__glow"></div>
             <div id="star">⭐</div>
             <div id="sparks"></div>
-            <h2 class="card__title">
-                
-
-            </h2>
-            <p class="card__text">
-            </p>
+            <h2 class="card__title"></h2>
+            <p class="card__text"></p>
         </section>
 
         <section class="card">
             <img src="~/images/image_2.jpg" alt="Kedi" class="card__image" />
             <div class="button-center">
-    <button class="card__button card__btn--third" type="button">
-        Change İmage
-    </button>
-</div>
+                <button class="card__button card__btn--third" type="button">Change İmage</button>
+            </div>
         </section>
+
     </main>
 </div>
+
 <footer class="border-top footer text-muted">
     <div class="footer-content">
         &copy; 2026 - lab3 - <a asp-area="" asp-page="/Privacy">Privacy</a>
     </div>
 </footer>
+
 @section Scripts {
     <script src="~/js/javascript.js"></script>
     <script src="~/js/javascript_1.js"></script>

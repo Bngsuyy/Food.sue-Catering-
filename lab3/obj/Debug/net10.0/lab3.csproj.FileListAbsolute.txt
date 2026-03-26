@@ -97,7 +97,6 @@ C:\Users\gkbrk\Desktop\Git\Ceng382_25-26_202311086\lab3\obj\Debug\net10.0\lab3.p
 C:\Users\gkbrk\Desktop\Git\Ceng382_25-26_202311086\lab3\obj\Debug\net10.0\lab3.genruntimeconfig.cache
 C:\Users\gkbrk\Desktop\Git\Ceng382_25-26_202311086\lab3\obj\Debug\net10.0\ref\lab3.dll
 C:\Users\gkbrk\Desktop\Git\Ceng382_25-26_202311086\lab3\obj\Debug\net10.0\compressed\8y9icfopeb-{0}-3c852nbgzw-3c852nbgzw.gz
-C:\Users\gkbrk\Desktop\Git\Ceng382_25-26_202311086\lab3\obj\Debug\net10.0\compressed\65t0rp1p49-{0}-6i6wbqdn1p-6i6wbqdn1p.gz
 C:\Users\gkbrk\Desktop\Git\Ceng382_25-26_202311086\lab3\obj\Debug\net10.0\compressed\gbnlie2yms-{0}-tsh7u6dpr5-tsh7u6dpr5.gz
 C:\Users\gkbrk\Desktop\Git\Ceng382_25-26_202311086\lab3\obj\Debug\net10.0\lab3.csproj.AssemblyReference.cache
 C:\Users\gkbrk\Desktop\Git\Ceng382_25-26_202311086\lab3\obj\Debug\net10.0\lab3.MvcApplicationPartsAssemblyInfo.cs
@@ -409,3 +408,4 @@ C:\Users\gkbrk\Desktop\Git\Ceng382_25-26_202311086\lab3\bin\Debug\net10.0\zh-Han
 C:\Users\gkbrk\Desktop\Git\Ceng382_25-26_202311086\lab3\bin\Debug\net10.0\zh-Hant\Microsoft.CodeAnalysis.Scripting.resources.dll
 C:\Users\gkbrk\Desktop\Git\Ceng382_25-26_202311086\lab3\obj\Debug\net10.0\compressed\imrvszi90e-{0}-6kgn3uptqo-6kgn3uptqo.gz
 C:\Users\gkbrk\Desktop\Git\Ceng382_25-26_202311086\lab3\obj\Debug\net10.0\compressed\7cq47rqrgg-{0}-tkz8vzzbty-tkz8vzzbty.gz
+C:\Users\gkbrk\Desktop\Git\Ceng382_25-26_202311086\lab3\obj\Debug\net10.0\compressed\65t0rp1p49-{0}-g38533fbcg-g38533fbcg.gz

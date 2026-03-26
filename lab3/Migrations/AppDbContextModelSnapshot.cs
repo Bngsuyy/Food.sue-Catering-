@@ -175,9 +175,11 @@ namespace lab3.Migrations
                         .HasColumnType("bit");
 
                     b.Property<string>("FirstName")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("LastName")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("LockoutEnabled")
@@ -203,10 +205,7 @@ namespace lab3.Migrations
                     b.Property<bool>("PhoneNumberConfirmed")
                         .HasColumnType("bit");
 
-                    b.Property<byte[]>("ProfilePhoto")
-                        .HasColumnType("varbinary(max)");
-
-                    b.Property<string>("ProfilePhotoContentType")
+                    b.Property<string>("ProfilePhotoPath")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("SecurityStamp")
