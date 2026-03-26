@@ -39,7 +39,7 @@
         <div class="sidebar__card">
      <h3 class="sidebar__cardTitle">FUN FACT</h3>
     <p class="sidebar__cardText">
-    n JavaScript there is a well-known quirk: the expression typeof null returns "object". In reality, null is not an object. This behavior comes from an implementation mistake in the very early versions of JavaScript. Over time, however, a huge amount of existing web code ended up relying on this behavior, directly or indirectly. Changing it would break many websites, so the language designers decided to keep it for backward compatibility. Because of that, it looks like a bug, but today it is intentionally preserved as part of how JavaScript works.
+   JavaScript includes a long-standing historical quirk: the expression typeof null returns "object", even though null is not actually an object. This behavior originates from an implementation mistake in the very early versions of the language. Over time, however, a vast amount of existing web code came to rely on this behavior, either directly or indirectly. Changing it today would break many websites, so language designers have chosen to preserve it for the sake of backward compatibility. As a result, although it appears to be a bug, it is now intentionally maintained as part of JavaScript’s design.
   </p>
 </div>
     </aside>
@@ -169,7 +169,11 @@
         </section>
     </main>
 </div>
-
+<footer class="border-top footer text-muted">
+    <div class="footer-content">
+        &copy; 2026 - lab3 - <a asp-area="" asp-page="/Privacy">Privacy</a>
+    </div>
+</footer>
 @section Scripts {
     <script src="~/js/javascript.js"></script>
     <script src="~/js/javascript_1.js"></script>
