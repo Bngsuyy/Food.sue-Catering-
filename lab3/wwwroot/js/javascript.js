@@ -25,3 +25,25 @@ function calculateGrades() {
     });
 
 }
+document.addEventListener("DOMContentLoaded", function () {
+    const input = document.getElementById("imageInput");
+    const preview = document.getElementById("previewImage");
+    const text = document.getElementById("placeholderText");
+
+    if (!input || !preview || !text) return;
+
+    input.addEventListener("change", function () {
+        const file = this.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+
+        reader.onload = function (e) {
+            preview.src = e.target.result;
+            preview.style.display = "block";
+            text.style.display = "none";
+        };
+
+        reader.readAsDataURL(file);
+    });
+});

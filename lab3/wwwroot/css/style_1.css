@@ -455,3 +455,33 @@ div.user-chip img {
     transition: box-shadow .2s, transform .2s;
     overflow: hidden;
 }
+.image-preview-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 220px;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.preview-image {
+    max-width: 320px;
+    max-height: 240px;
+    width: auto;
+    height: auto;
+    border-radius: 16px;
+    border: 2px solid #d9d9d9;
+    object-fit: contain;
+    background: white;
+    padding: 8px;
+}
+
+#previewText {
+    color: #666;
+    font-size: 18px;
+}
+#placeholderText {
+    color: #64748b;
+    font-size: 16px;
+    position: absolute;
+}

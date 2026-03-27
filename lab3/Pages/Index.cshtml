@@ -58,6 +58,12 @@
                 JavaScript's design.
             </p>
         </div>
+         <div class="sidebar__card">
+            <h3 class="sidebar__cardTitle">GÜVENLİK AÇIĞI</h3>
+            <p class="sidebar__cardText">
+                Sitede basit bir güvenlik açığı, ana sayfada tüm kayıtlı kullanıcıların bilgilerinin (özellikle e-posta adreslerinin) herhangi bir giriş kontrolü olmadan herkese açık şekilde listelenmesidir. Bu durum, yetkisiz kişilerin kullanıcı verilerine erişmesine ve bu bilgileri kötü amaçlarla (örneğin spam veya phishing) kullanmasına neden olabilir. Bu nedenle kullanıcı verilerinin sadece yetkili ve giriş yapmış kullanıcılara gösterilmesi gerekir.
+            </p>
+        </div>
     </aside>
 
     
@@ -94,7 +100,21 @@
 </div>
 
 </div> 
-   
+    <section class="card">
+    <h2 class="card__subtitle">Resim Seç</h2>
+
+    <div class="button-center">
+        <input type="file" id="imageInput" accept="image/*" />
+    </div>
+</section>
+
+<section class="card">
+    <h2 class="card__subtitle">Seçilen Resim</h2>
+
+    <div class="image-preview-container">
+        <img id="previewImage" src="" alt="Resim yok" class="preview-image" />
+    </div>
+</section> 
         <section class="card firstCard">
             <h1 class="card__title">1. Hafta: HTML & CSS Sayfa İskeleti</h1>
             <p class="card__text">
