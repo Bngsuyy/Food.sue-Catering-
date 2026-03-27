@@ -24,7 +24,6 @@ C:\Users\gkbrk\Desktop\Git\Ceng382_25-26_202311086\lab3\obj\Debug\net10.0\scoped
 C:\Users\gkbrk\Desktop\Git\Ceng382_25-26_202311086\lab3\obj\Debug\net10.0\scopedcss\projectbundle\lab3.bundle.scp.css
 C:\Users\gkbrk\Desktop\Git\Ceng382_25-26_202311086\lab3\obj\Debug\net10.0\compressed\9lfrxwkblu-{0}-b9sayid5wm-b9sayid5wm.gz
 C:\Users\gkbrk\Desktop\Git\Ceng382_25-26_202311086\lab3\obj\Debug\net10.0\compressed\nxxj4txfa2-{0}-61n19gt1b8-61n19gt1b8.gz
-C:\Users\gkbrk\Desktop\Git\Ceng382_25-26_202311086\lab3\obj\Debug\net10.0\compressed\wyo0aft61i-{0}-xtxxf3hu2r-xtxxf3hu2r.gz
 C:\Users\gkbrk\Desktop\Git\Ceng382_25-26_202311086\lab3\obj\Debug\net10.0\compressed\rg7h7iaqsl-{0}-bqjiyaj88i-bqjiyaj88i.gz
 C:\Users\gkbrk\Desktop\Git\Ceng382_25-26_202311086\lab3\obj\Debug\net10.0\compressed\wshsia07co-{0}-c2jlpeoesf-c2jlpeoesf.gz
 C:\Users\gkbrk\Desktop\Git\Ceng382_25-26_202311086\lab3\obj\Debug\net10.0\compressed\c66rdqyr8o-{0}-erw9l3u2r3-erw9l3u2r3.gz
@@ -409,3 +408,4 @@ C:\Users\gkbrk\Desktop\Git\Ceng382_25-26_202311086\lab3\obj\Debug\net10.0\compre
 C:\Users\gkbrk\Desktop\Git\Ceng382_25-26_202311086\lab3\obj\Debug\net10.0\compressed\65t0rp1p49-{0}-6r8hluebq2-6r8hluebq2.gz
 C:\Users\gkbrk\Desktop\Git\Ceng382_25-26_202311086\lab3\obj\Debug\net10.0\compressed\8y9icfopeb-{0}-nnwofm9jrp-nnwofm9jrp.gz
 C:\Users\gkbrk\Desktop\Git\Ceng382_25-26_202311086\lab3\obj\Debug\net10.0\compressed\gbnlie2yms-{0}-so1dxdst63-so1dxdst63.gz
+C:\Users\gkbrk\Desktop\Git\Ceng382_25-26_202311086\lab3\obj\Debug\net10.0\compressed\wyo0aft61i-{0}-z68qm0ye5a-z68qm0ye5a.gz
