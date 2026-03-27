@@ -34,3 +34,40 @@
         reader.readAsDataURL(file);
     });
 }
+function loadCarousel(event) {
+    const files = event.target.files;
+    if (!files || files.length === 0) return;
+
+    const indicators = document.getElementById('carouselIndicators');
+    const inner      = document.getElementById('carouselInner');
+    const wrapper    = document.getElementById('carouselWrapper');
+
+    indicators.innerHTML = '';
+    inner.innerHTML = '';
+    wrapper.style.display = 'block';
+
+    Array.from(files).forEach((file, i) => {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            // Indicator
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.setAttribute('data-bs-target', '#myCarousel');
+            btn.setAttribute('data-bs-slide-to', i);
+            if (i === 0) btn.classList.add('active');
+            indicators.appendChild(btn);
+
+            // Slide
+            const item = document.createElement('div');
+            item.className = 'carousel-item' + (i === 0 ? ' active' : '');
+
+            const img = document.createElement('img');
+            img.src = e.target.result;
+            img.style.cssText = 'width:100%;height:350px;object-fit:cover;';
+
+            item.appendChild(img);
+            inner.appendChild(item);
+        };
+        reader.readAsDataURL(file);
+    });
+}

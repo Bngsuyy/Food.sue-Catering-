@@ -117,63 +117,32 @@
     </div>
 </section>
 
-@* ── Kart: C# DB'den Carousel ── *@
+@* ── Kart: Bootstrap Carousel Galeri ── *@
 <section class="card">
-    <h2 class="card__subtitle">🎠 Kullanıcı Fotoğrafları</h2>
+    <h2 class="card__subtitle">🎠 Carousel Galeri</h2>
+    <p class="card__text" style="font-size:14px;color:#666;">Fotoğraf seç, carousel'de gör.</p>
 
-    @{
-        var photoUsers = Model.Users.Where(u => !string.IsNullOrEmpty(u.ProfilePhotoPath)).ToList();
-    }
+    <div class="button-center">
+        <input type="file" id="carouselInput" accept="image/*" multiple
+               style="display:none;" onchange="loadCarousel(event)" />
+        <button class="card__button" onclick="document.getElementById('carouselInput').click()">
+            📂 Fotoğraf Seç
+        </button>
+    </div>
 
-    @if (photoUsers.Any())
-    {
-        <div id="userCarousel" class="carousel slide" data-bs-ride="carousel">
-
-            <div class="carousel-indicators">
-                @for (int i = 0; i < photoUsers.Count; i++)
-                {
-                    <button type="button"
-                            data-bs-target="#userCarousel"
-                            data-bs-slide-to="@i"
-                            class="@(i == 0 ? "active" : "")">
-                    </button>
-                }
-            </div>
-
-            <div class="carousel-inner" style="border-radius:12px;overflow:hidden;max-height:350px;">
-                @for (int i = 0; i < photoUsers.Count; i++)
-                {
-                    <div class="carousel-item @(i == 0 ? "active" : "")">
-                        <img src="@photoUsers[i].ProfilePhotoPath"
-                             alt="@photoUsers[i].UserName"
-                             style="width:100%;height:350px;object-fit:cover;" />
-                        <div class="carousel-caption d-none d-md-block"
-                             style="background:rgba(0,0,0,0.5);border-radius:8px;padding:8px 16px;">
-                            <h5 style="margin:0;">@photoUsers[i].FirstName @photoUsers[i].LastName</h5>
-                            <p style="margin:0;font-size:13px;">@photoUsers[i].Email</p>
-                        </div>
-                    </div>
-                }
-            </div>
-
-            <button class="carousel-control-prev" type="button"
-                    data-bs-target="#userCarousel" data-bs-slide="prev">
+    <div id="carouselWrapper" style="margin-top:16px;display:none;">
+        <div id="myCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators" id="carouselIndicators"></div>
+            <div class="carousel-inner" id="carouselInner" style="border-radius:12px;overflow:hidden;max-height:350px;"></div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#myCarousel" data-bs-slide="prev">
                 <span class="carousel-control-prev-icon"></span>
             </button>
-            <button class="carousel-control-next" type="button"
-                    data-bs-target="#userCarousel" data-bs-slide="next">
+            <button class="carousel-control-next" type="button" data-bs-target="#myCarousel" data-bs-slide="next">
                 <span class="carousel-control-next-icon"></span>
             </button>
-
         </div>
-    }
-    else
-    {
-        <div style="text-align:center;padding:40px;color:#94a3b8;">
-            <p>Henüz fotoğraflı kullanıcı yok.</p>
-        </div>
-    }
-</section> 
+    </div>
+</section>
         <section class="card firstCard">
             <h1 class="card__title">1. Hafta: HTML & CSS Sayfa İskeleti</h1>
             <p class="card__text">
