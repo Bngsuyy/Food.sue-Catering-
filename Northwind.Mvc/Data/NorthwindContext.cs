@@ -9,7 +9,7 @@ namespace Northwind.Mvc.Data
             : base(options)
         {
         }
-
+        public DbSet<Order> Orders { get; set; }
         public DbSet<Customer> Customers { get; set; }
         public DbSet<Shipper> Shippers { get; set; }
 
