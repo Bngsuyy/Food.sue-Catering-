@@ -11,9 +11,12 @@ namespace Northwind.Mvc.Data
         }
 
         public DbSet<Customer> Customers { get; set; }
+        public DbSet<Shipper> Shippers { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            base.OnModelCreating(modelBuilder);
+
             modelBuilder.Entity<Customer>(entity =>
             {
                 entity.ToTable("Customers");
@@ -30,6 +33,16 @@ namespace Northwind.Mvc.Data
                 entity.Property(e => e.Country).HasColumnName("Country");
                 entity.Property(e => e.Phone).HasColumnName("Phone");
                 entity.Property(e => e.Fax).HasColumnName("Fax");
+            });
+
+            modelBuilder.Entity<Shipper>(entity =>
+            {
+                entity.ToTable("Shippers");
+                entity.HasKey(e => e.ShipperId);
+
+                entity.Property(e => e.ShipperId).HasColumnName("ShipperID");
+                entity.Property(e => e.CompanyName).HasColumnName("CompanyName");
+                entity.Property(e => e.Phone).HasColumnName("Phone");
             });
         }
     }

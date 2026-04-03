@@ -1,0 +1,27 @@
+@model List<Northwind.Mvc.Models.Shipper>
+
+@{
+    ViewData["Title"] = "Shippers";
+}
+
+<h1>Shippers</h1>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Shipper ID</th>
+            <th>Company Name</th>
+            <th>Phone</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var shipper in Model)
+        {
+            <tr>
+                <td>@shipper.ShipperId</td>
+                <td>@shipper.CompanyName</td>
+                <td>@shipper.Phone</td>
+            </tr>
+        }
+    </tbody>
+</table>
