@@ -1,22 +1,37 @@
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using Northwind.Mvc.Data;
+using Northwind.Mvc.Models;
+using System.Diagnostics;
+using System.Linq;
 
 namespace Northwind.Mvc.Controllers
 {
     public class HomeController : Controller
     {
+        private readonly ILogger<HomeController> _logger;
         private readonly NorthwindContext _context;
 
-        public HomeController(NorthwindContext context)
+        public HomeController(ILogger<HomeController> logger, NorthwindContext context)
         {
+            _logger = logger;
             _context = context;
         }
 
-        public async Task<IActionResult> Index()
+        public IActionResult Index()
         {
-            var customers = await _context.Customers.Take(10).ToListAsync();
-            return View(customers);
+            var shippers = _context.Shippers.ToList();
+            return View(shippers);
+        }
+
+        public IActionResult Privacy()
+        {
+            return View();
+        }
+
+        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+        public IActionResult Error()
+        {
+            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
         }
     }
 }

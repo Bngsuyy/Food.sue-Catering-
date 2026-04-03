@@ -1,8 +1,30 @@
-﻿@{
+﻿@model List<Northwind.Mvc.Models.Shipper>
+
+@{
     ViewData["Title"] = "Home Page";
 }
 
 <div class="text-center">
     <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    <p>Shippers List</p>
 </div>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Shipper ID</th>
+            <th>Company Name</th>
+            <th>Phone</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var shipper in Model)
+        {
+            <tr>
+                <td>@shipper.ShipperId</td>
+                <td>@shipper.CompanyName</td>
+                <td>@shipper.Phone</td>
+            </tr>
+        }
+    </tbody>
+</table>
