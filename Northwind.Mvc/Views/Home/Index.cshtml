@@ -1,4 +1,4 @@
-﻿@model List<Northwind.Mvc.Models.Shipper>
+﻿@model Northwind.Mvc.Models.HomeViewModel
 
 @{
     ViewData["Title"] = "Home Page";
@@ -6,9 +6,10 @@
 
 <div class="text-center">
     <h1 class="display-4">Welcome</h1>
-    <p>Shippers List</p>
+    <p>Shippers and Customers List</p>
 </div>
 
+<h2>Shippers List</h2>
 <table class="table table-bordered table-striped">
     <thead>
         <tr>
@@ -19,7 +20,7 @@
         </tr>
     </thead>
     <tbody>
-        @foreach (var shipper in Model)
+        @foreach (var shipper in Model.Shippers)
         {
             <tr>
                 <td>@shipper.ShipperId</td>
@@ -27,12 +28,40 @@
                 <td>@shipper.Phone</td>
                 <td>
                     <form asp-action="DeleteShipper" method="post" style="display:inline;">
-                    <input type="hidden" name="id" value="@shipper.ShipperId" />
-                     <button type="submit" style="border:none; background:none;">
-                        🗑️
-                    </button>
-    </form>
-</td>
+                        <input type="hidden" name="id" value="@shipper.ShipperId" />
+                        <button type="submit" style="border:none; background:none;" title="Delete">
+                            DELETE
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h2>Customers List</h2>
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Customer ID</th>
+            <th>Company Name</th>
+            <th>Contact Name</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var customer in Model.Customers)
+        {
+            <tr>
+                <td>@customer.CustomerID</td>
+                <td>@customer.CompanyName</td>
+                <td>@customer.ContactName</td>
+                <td>
+                    <a asp-action="EditCustomer" asp-route-id="@customer.CustomerID" 
+                       style="text-decoration:none;" title="Update">
+                        DELETE
+                    </a>
+                </td>
             </tr>
         }
     </tbody>

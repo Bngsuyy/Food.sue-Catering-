@@ -19,8 +19,13 @@ namespace Northwind.Mvc.Controllers
 
         public IActionResult Index()
         {
-            var shippers = _context.Shippers.ToList();
-            return View(shippers);
+            var model = new HomeViewModel
+            {
+                Shippers = _context.Shippers.ToList(),
+                Customers = _context.Customers.ToList()
+            };
+
+            return View(model);
         }
 
         [HttpPost]
@@ -35,6 +40,18 @@ namespace Northwind.Mvc.Controllers
             }
 
             return RedirectToAction("Index");
+        }
+
+        public IActionResult EditCustomer(string id)
+        {
+            var customer = _context.Customers.FirstOrDefault(c => c.CustomerID == id);
+
+            if (customer == null)
+            {
+                return NotFound();
+            }
+
+            return View(customer);
         }
 
         public IActionResult Privacy()
