@@ -3,6 +3,7 @@ namespace Northwind.Mvc.Models
     public class Customer
     {
         public string CustomerID { get; set; } = null!;
+        public bool IsActive { get; set; }
         public string CompanyName { get; set; } = null!;
         public string? ContactName { get; set; }
         public string? ContactTitle { get; set; }

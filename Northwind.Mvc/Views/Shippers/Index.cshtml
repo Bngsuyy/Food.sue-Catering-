@@ -1,7 +1,7 @@
-@model List<Northwind.Mvc.Models.Shipper>
+@model Northwind.Mvc.Models.HomeViewModel
 
 @{
-    ViewData["Title"] = "Shippers";
+    ViewData["Title"] = "Home Page";
 }
 
 <h1>Shippers</h1>
@@ -12,15 +12,55 @@
             <th>Shipper ID</th>
             <th>Company Name</th>
             <th>Phone</th>
+            <th>Action</th>
         </tr>
     </thead>
     <tbody>
-        @foreach (var shipper in Model)
+        @foreach (var shipper in Model.Shippers)
         {
             <tr>
                 <td>@shipper.ShipperId</td>
                 <td>@shipper.CompanyName</td>
                 <td>@shipper.Phone</td>
+                <td>
+                    <form asp-action="DeleteShipper" method="post">
+                        <input type="hidden" name="id" value="@shipper.ShipperId" />
+                        <button type="submit">🗑️</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h1>Customers</h1>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Customer ID</th>
+            <th>Company Name</th>
+            <th>Contact Name</th>
+            <th>Active</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var customer in Model.Customers)
+        {
+            <tr>
+                <td>@customer.CustomerID</td>
+                <td>@customer.CompanyName</td>
+                <td>@customer.ContactName</td>
+                <td>
+                    @(customer.IsActive ? "Active" : "Passive")
+                </td>
+                <td>
+                    <form asp-action="ToggleCustomer" method="post">
+                        <input type="hidden" name="id" value="@customer.CustomerID" />
+                        <button type="submit">✏️</button>
+                    </form>
+                </td>
             </tr>
         }
     </tbody>
