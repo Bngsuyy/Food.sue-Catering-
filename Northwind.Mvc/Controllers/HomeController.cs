@@ -42,6 +42,24 @@ namespace Northwind.Mvc.Controllers
             return RedirectToAction("Index");
         }
 
+        public IActionResult CreateShipper()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public IActionResult CreateShipper(Shipper shipper)
+        {
+            if (ModelState.IsValid)
+            {
+                _context.Shippers.Add(shipper);
+                _context.SaveChanges();
+                return RedirectToAction("Index");
+            }
+
+            return View(shipper);
+        }
+
         public IActionResult EditCustomer(string id)
         {
             var customer = _context.Customers.FirstOrDefault(c => c.CustomerID == id);
