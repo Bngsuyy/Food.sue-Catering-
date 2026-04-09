@@ -15,6 +15,7 @@
             <th>Shipper ID</th>
             <th>Company Name</th>
             <th>Phone</th>
+            <th>Actions</th>
         </tr>
     </thead>
     <tbody>
@@ -24,6 +25,14 @@
                 <td>@shipper.ShipperId</td>
                 <td>@shipper.CompanyName</td>
                 <td>@shipper.Phone</td>
+                <td>
+                    <form asp-action="DeleteShipper" method="post" style="display:inline;">
+                    <input type="hidden" name="id" value="@shipper.ShipperId" />
+                     <button type="submit" style="border:none; background:none;">
+                        🗑️
+                    </button>
+    </form>
+</td>
             </tr>
         }
     </tbody>

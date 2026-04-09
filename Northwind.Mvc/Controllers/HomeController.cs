@@ -23,6 +23,20 @@ namespace Northwind.Mvc.Controllers
             return View(shippers);
         }
 
+        [HttpPost]
+        public IActionResult DeleteShipper(int id)
+        {
+            var shipper = _context.Shippers.FirstOrDefault(s => s.ShipperId == id);
+
+            if (shipper != null)
+            {
+                _context.Shippers.Remove(shipper);
+                _context.SaveChanges();
+            }
+
+            return RedirectToAction("Index");
+        }
+
         public IActionResult Privacy()
         {
             return View();
