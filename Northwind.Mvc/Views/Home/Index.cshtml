@@ -29,12 +29,12 @@
                 <td>@shipper.Phone</td>
                 <td>
                     <a asp-action="CreateShipper" class="btn btn-success mb-2">
-                        ADD
+                        🖊️
                     </a>
                     <form asp-action="DeleteShipper" method="post" style="display:inline;">
                         <input type="hidden" name="id" value="@shipper.ShipperId" />
                         <button type="submit" style="border:none; background:none;" title="Delete">
-                            DELETE
+                            🗑️
                         </button>
                     </form>
                 </td>
@@ -62,12 +62,12 @@
                 <td>@customer.ContactName</td>
                 <td>
                     <a asp-action="CreateShipper" class="btn btn-success mb-2">
-                        ADD
+                        🖊️
                     </a>
                     <!-- ❗ UPDATE ICON (DELETE değil) -->
                     <a asp-action="EditCustomer" asp-route-id="@customer.CustomerID"
                        style="text-decoration:none;" title="Update">
-                        DELETE
+                        🗑️
                     </a>
                 </td>
             </tr>
