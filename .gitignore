@@ -74,3 +74,39 @@ node_modules/
 ############################
 *.tmp
 *.temp
+
+# Build folders
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Database files (local)
+*.mdf
+*.ldf
+*.db
+*.sqlite
+
+# Secrets / configs
+appsettings.Development.json
+secrets.json
+
+# Publish output
+publish/
+*.publishproj
