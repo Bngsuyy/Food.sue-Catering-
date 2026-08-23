@@ -1,76 +1,11 @@
-bin/
-obj/
+**/bin/
+**/obj/
 .vs/
-*.user
-*.log
-############################
-# 🔹 Build çıktıları
-############################
-bin/
-obj/
-
-############################
-# 🔹 Visual Studio
-############################
-.vs/
-*.user
-*.suo
-*.userosscache
-*.sln.docstates
-
-############################
-# 🔹 Rider / VS Code
-############################
 .idea/
 .vscode/
-
-############################
-# 🔹 Logs
-############################
+*.user
+*.suo
 *.log
-
-############################
-# 🔹 Publish / Output
-############################
-publish/
-wwwroot/lib/
-
-############################
-# 🔹 NuGet (genelde gerekmez ama güvenli)
-############################
-*.nupkg
-*.snupkg
-
-############################
-# 🔹 OS dosyaları
-############################
-.DS_Store
-Thumbs.db
-
-############################
-# 🔹 Secrets / config
-############################
-appsettings.Development.json
-secrets.json
-
-############################
-# 🔹 Node (frontend varsa)
-############################
-node_modules/
-
-############################
-# 🔹 EF Core migrations (opsiyonel ⚠️)
-############################
-# Eğer migrationları paylaşmak istemiyorsan:
-# Migrations/
-
-############################
-# 🔹 Debug dosyaları
-############################
 *.pdb
-
-############################
-# 🔹 Temporary
-############################
-*.tmp
-*.temp
+**/appsettings.Local.json
+secrets.json
