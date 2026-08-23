@@ -1,0 +1,115 @@
+@using Catering.Web.Models
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    var recentLogs = ViewBag.RecentLogs as List<SystemLog> ?? new List<SystemLog>();
+}
+
+<div class="dashboard-page">
+    <div class="dashboard-card">
+        <span class="dashboard-badge">Admin Panel</span>
+        <h1 class="dashboard-title">Admin Dashboard</h1>
+        <p class="dashboard-text">
+            Monitor users, caterers, orders, revenue simulation, and system activity.
+        </p>
+
+        <div class="row mt-4">
+            <div class="col-md-4 mb-3">
+                <div class="food-card">
+                    <h5>Total Users</h5>
+                    <p>@ViewBag.TotalUsers</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <div class="food-card">
+                    <h5>Total Caterers</h5>
+                    <p>@ViewBag.TotalCaterers</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <div class="food-card">
+                    <h5>Total Admins</h5>
+                    <p>@ViewBag.TotalAdmins</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <div class="food-card">
+                    <h5>Total Menu Items</h5>
+                    <p>@ViewBag.TotalMenuItems</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <div class="food-card">
+                    <h5>Total Orders</h5>
+                    <p>@ViewBag.TotalOrders</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <div class="food-card">
+                    <h5>Total Revenue</h5>
+                    <p>@ViewBag.TotalRevenue ₺</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <div class="food-card">
+                    <h5>Total Ratings</h5>
+                    <p>@ViewBag.TotalRatings</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-actions mt-4 mb-4">
+            <a asp-controller="Admin" asp-action="Users" class="dashboard-btn secondary-btn">
+                Inspect Users
+            </a>
+
+            <a asp-controller="Admin" asp-action="Orders" class="dashboard-btn secondary-btn">
+                Inspect Orders
+            </a>
+
+            <a asp-controller="Admin" asp-action="Logs" class="dashboard-btn primary-btn">
+                View System Logs
+            </a>
+        </div>
+
+        <div class="food-card mt-4">
+            <h4>Recent Logs</h4>
+
+            @if (!recentLogs.Any())
+            {
+                <p>No logs yet.</p>
+            }
+            else
+            {
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Action</th>
+                            <th>Level</th>
+                            <th>Description</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var log in recentLogs)
+                        {
+                            <tr>
+                                <td>@log.Action</td>
+                                <td>@log.Level</td>
+                                <td>@log.Description</td>
+                                <td>@log.CreatedAt.ToString("dd.MM.yyyy HH:mm")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+</div>

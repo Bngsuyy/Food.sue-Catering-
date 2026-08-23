@@ -1,0 +1,81 @@
+@model Catering.Web.ViewModels.RatingViewModel
+
+@{
+    ViewData["Title"] = "Rate Order";
+}
+
+<div class="dashboard-page">
+    <div class="dashboard-card">
+        <span class="dashboard-badge">Rating</span>
+        <h1 class="dashboard-title">Rate Your Order</h1>
+        <p class="dashboard-text">
+            Rate the menu item and the caterer based on your completed purchase.
+        </p>
+
+        <div class="food-card mb-4">
+            <p><strong>Menu Item:</strong> @Model.MenuItemName</p>
+            <p><strong>Caterer:</strong> @Model.CatererName</p>
+        </div>
+
+        <form asp-action="Create" method="post">
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" asp-for="OrderId" />
+            <input type="hidden" asp-for="OrderItemId" />
+            <input type="hidden" asp-for="MenuItemId" />
+            <input type="hidden" asp-for="CatererProfileId" />
+            <input type="hidden" asp-for="MenuItemName" />
+            <input type="hidden" asp-for="CatererName" />
+
+            <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+            <div class="form-group">
+                <label asp-for="MenuRating">Menu Rating</label>
+                <select asp-for="MenuRating" class="form-input">
+                    <option value="5">5 - Excellent</option>
+                    <option value="4">4 - Good</option>
+                    <option value="3">3 - Average</option>
+                    <option value="2">2 - Poor</option>
+                    <option value="1">1 - Very Poor</option>
+                </select>
+                <span asp-validation-for="MenuRating" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="CatererRating">Caterer Rating</label>
+                <select asp-for="CatererRating" class="form-input">
+                    <option value="5">5 - Excellent</option>
+                    <option value="4">4 - Good</option>
+                    <option value="3">3 - Average</option>
+                    <option value="2">2 - Poor</option>
+                    <option value="1">1 - Very Poor</option>
+                </select>
+                <span asp-validation-for="CatererRating" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Comment">Comment</label>
+                <textarea asp-for="Comment" class="form-input" rows="4"
+                          placeholder="Write your experience..."></textarea>
+                <span asp-validation-for="Comment" class="text-danger"></span>
+            </div>
+
+            <div class="dashboard-actions mt-4">
+                <button type="submit" class="dashboard-btn primary-btn">
+                    Submit Rating
+                </button>
+
+                <a asp-controller="Orders"
+                   asp-action="Details"
+                   asp-route-id="@Model.OrderId"
+                   class="dashboard-btn secondary-btn">
+                    Back to Order
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

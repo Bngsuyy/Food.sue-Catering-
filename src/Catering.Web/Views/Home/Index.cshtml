@@ -1,0 +1,257 @@
+@model Catering.Web.ViewModels.HomeFilterViewModel
+
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="hero-box">
+    <div class="row g-4 align-items-center">
+        <div class="col-lg-7">
+            <span class="badge rounded-pill text-bg-light px-3 py-2 mb-3">Food.sue Catering</span>
+            <h1 class="hero-title">Healthy catering made simple</h1>
+            <p class="hero-text mt-3">
+                Discover nearby caterers, explore healthy menu packages, customize your meal,
+                and complete your purchase with a clean catering flow.
+            </p>
+
+            <div class="category-chips mt-4">
+                <span class="chip">High Protein</span>
+                <span class="chip">Low Calorie</span>
+                <span class="chip">Vegan</span>
+                <span class="chip">Keto</span>
+                <span class="chip">Gluten-Free</span>
+            </div>
+
+            <div class="mt-4">
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   asp-fragment="menu-section"
+                   class="hero-btn">
+                    Explore Menu
+                </a>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="promo-card">
+                <h4 class="mb-2">Personalized Catering Marketplace</h4>
+                <p class="mb-0">
+                    Browse menu items, view caterer details, choose customization options,
+                    and add healthy meals to your cart.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h2 id="menu-section" class="mb-4">Available Menu Items</h2>
+
+<div class="filter-panel mb-5 p-4 rounded shadow-sm bg-white border">
+    <form method="get" asp-action="Index" asp-fragment="menu-section" class="row g-3 align-items-end">
+        <div class="col-md-3">
+            <label class="form-label text-muted small fw-bold">Search</label>
+            <input type="text" name="SearchQuery" value="@Model.SearchQuery" class="form-control" placeholder="Search menu, caterer..." />
+        </div>
+        <div class="col-md-2">
+            <label class="form-label text-muted small fw-bold">District</label>
+            <select name="District" class="form-select">
+                <option value="">All Districts</option>
+                @foreach (var d in Model.AvailableDistricts)
+                {
+                    <option value="@d" selected="@(Model.District == d)">@d</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label text-muted small fw-bold">Category</label>
+            <select name="Category" class="form-select">
+                <option value="">All Categories</option>
+                @foreach (var cat in Enum.GetNames(typeof(Catering.Web.Models.MenuCategory)))
+                {
+                    <option value="@cat" selected="@(Model.Category == cat)">@cat</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label text-muted small fw-bold">Protein</label>
+            <select name="Protein" class="form-select">
+                <option value="">Any</option>
+                <option value="0-20g" selected="@(Model.Protein == "0-20g")">0–20g</option>
+                <option value="20-40g" selected="@(Model.Protein == "20-40g")">20–40g</option>
+                <option value="40g+" selected="@(Model.Protein == "40g+")">40g+</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label text-muted small fw-bold">Calories</label>
+            <select name="Calories" class="form-select">
+                <option value="">Any</option>
+                <option value="<300" selected="@(Model.Calories == "<300")">< 300 kcal</option>
+                <option value="300-600" selected="@(Model.Calories == "300-600")">300–600 kcal</option>
+                <option value="600-900" selected="@(Model.Calories == "600-900")">600–900 kcal</option>
+                <option value="900+" selected="@(Model.Calories == "900+")">900+ kcal</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label text-muted small fw-bold">Rating</label>
+            <select name="Rating" class="form-select">
+                <option value="">Any</option>
+                <option value="1+" selected="@(Model.Rating == "1+")">1+ Stars</option>
+                <option value="2+" selected="@(Model.Rating == "2+")">2+ Stars</option>
+                <option value="3+" selected="@(Model.Rating == "3+")">3+ Stars</option>
+                <option value="4+" selected="@(Model.Rating == "4+")">4+ Stars</option>
+                <option value="5" selected="@(Model.Rating == "5")">5 Stars</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label text-muted small fw-bold">Caterer</label>
+            <select name="CatererId" class="form-select" asp-items="Model.AvailableCaterers">
+                <option value="">All Caterers</option>
+            </select>
+        </div>
+        
+        <div class="col-md-7 d-flex gap-2">
+            <button type="submit" class="btn btn-dark px-4">🔍 Apply Filters</button>
+            <a asp-action="Index" asp-fragment="menu-section" class="btn btn-outline-secondary px-4">Reset</a>
+        </div>
+    </form>
+    
+    <div class="mt-3 d-flex flex-wrap gap-2">
+        @if (!string.IsNullOrEmpty(Model.SearchQuery)) { <span class="badge bg-secondary">Search: @Model.SearchQuery</span> }
+        @if (!string.IsNullOrEmpty(Model.District)) { <span class="badge bg-secondary">District: @Model.District</span> }
+        @if (!string.IsNullOrEmpty(Model.Category)) { <span class="badge bg-secondary">Category: @Model.Category</span> }
+        @if (!string.IsNullOrEmpty(Model.Protein)) { <span class="badge bg-secondary">Protein: @Model.Protein</span> }
+        @if (!string.IsNullOrEmpty(Model.Calories)) { <span class="badge bg-secondary">Calories: @Model.Calories</span> }
+        @if (!string.IsNullOrEmpty(Model.Rating)) { <span class="badge bg-secondary">Rating: @Model.Rating</span> }
+        @if (Model.CatererId.HasValue) { <span class="badge bg-secondary">Caterer Filtered</span> }
+    </div>
+</div>
+
+
+@if (Model.MenuItems == null || !Model.MenuItems.Any())
+{
+    <p>No menu items available yet.</p>
+}
+else
+{
+    <div class="row">
+        @foreach (var item in Model.MenuItems)
+        {
+            <div class="col-md-4 mb-3">
+                <div class="card p-3 h-100 shadow-sm border-0">
+                    @if (!string.IsNullOrWhiteSpace(item.ImagePath))
+                    {
+                        <img src="@item.ImagePath"
+                             alt="@item.Name"
+                             style="width:100%;height:180px;object-fit:contain;background-color:transparent;border-radius:14px;margin-bottom:14px;" />
+                    }
+
+                    <span class="badge text-bg-light mb-2">@item.Category</span>
+
+                    <h4>@item.Name</h4>
+
+                    <p class="mb-1">
+                        <strong>Caterer:</strong> @item.CatererName
+                    </p>
+
+                    @if (item.DistanceKm.HasValue)
+                    {
+                        <p class="mb-1">
+                            <strong>Distance:</strong> @item.DistanceKm.Value.ToString("0.0") km
+                        </p>
+                    }
+
+                    <p class="mb-1">
+                        <strong>Price:</strong> @item.Price ₺
+                    </p>
+
+                    @if (item.RatingCount > 0)
+                    {
+                        <p class="menu-rating">
+                            Menu: ⭐ @item.AverageMenuRating.ToString("0.0") / 5
+                            <span>(@item.RatingCount reviews)</span>
+                        </p>
+
+                        <p class="menu-rating">
+                            Caterer: ⭐ @item.AverageCatererRating.ToString("0.0") / 5
+                        </p>
+                    }
+                    else
+                    {
+                        <p class="menu-rating text-muted">
+                            No ratings yet
+                        </p>
+                    }
+
+                    <p>@item.Description</p>
+
+                    @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("User"))
+                    {
+                        <form asp-controller="Favorite"
+                              asp-action="ToggleMenu"
+                              method="post"
+                              class="mb-2">
+                            @Html.AntiForgeryToken()
+
+                            <input type="hidden"
+                                   name="menuItemId"
+                                   value="@item.Id" />
+
+                            <button type="submit"
+                                    class="btn btn-sm @(item.IsFavorite ? "btn-danger" : "btn-outline-danger")">
+                                @(item.IsFavorite ? "❤ Saved" : "♡ Favorite")
+                            </button>
+                        </form>
+                    }
+
+                    <a asp-controller="Home"
+                       asp-action="Details"
+                       asp-route-id="@item.Id"
+                       class="btn btn-outline-dark mt-2">
+                        View Details
+                    </a>
+
+                    @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("User"))
+                    {
+                        <a asp-controller="Home"
+                           asp-action="Details"
+                           asp-route-id="@item.Id"
+                           class="btn btn-dark mt-2">
+                            Customize & Add to Cart
+                        </a>
+                    }
+                    else
+                    {
+                        <a asp-controller="Auth"
+                           asp-action="Login"
+                           class="btn btn-outline-dark mt-2">
+                            Login to Order
+                        </a>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+}
+
+<div id="category-section" class="row mt-4 g-4">
+    <div class="col-md-4">
+        <div class="food-card">
+            <h5>High Protein Meals</h5>
+            <p>Balanced menus for active users and gym-friendly nutrition.</p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="food-card dark-card">
+            <h5>Vegan & Plant-Based</h5>
+            <p>Fresh plant-based catering packages with customizable ingredients.</p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="food-card accent-card">
+            <h5>Low Calorie Bowls</h5>
+            <p>Light, clean, and portion-controlled meals for healthy eating.</p>
+        </div>
+    </div>
+</div>

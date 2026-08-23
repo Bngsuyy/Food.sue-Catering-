@@ -1,0 +1,73 @@
+@model Catering.Web.ViewModels.CreateMenuViewModel
+@using Catering.Web.Models
+
+@{
+    ViewData["Title"] = "Create Menu";
+}
+
+<div class="dashboard-page">
+    <div class="dashboard-card">
+        <span class="dashboard-badge">Menu Management</span>
+        <h1 class="dashboard-title">Create Menu Item</h1>
+        <p class="dashboard-text">Add a new item to your catering menu.</p>
+
+        <form asp-action="CreateMenu" method="post" enctype="multipart/form-data">
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+            <div class="form-group">
+                <label asp-for="Name">Name</label>
+                <input asp-for="Name" class="form-input" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Price">Price</label>
+                <input asp-for="Price" type="number" step="0.01" class="form-input" />
+                <span asp-validation-for="Price" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Description">Description</label>
+                <textarea asp-for="Description" class="form-input"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Category">Category</label>
+                <select asp-for="Category" class="form-input" asp-items="Html.GetEnumSelectList<MenuCategory>()">
+                    <option value="">Select category</option>
+                </select>
+                <span asp-validation-for="Category" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Calories">Calories</label>
+                <input asp-for="Calories" type="number" class="form-input" />
+                <span asp-validation-for="Calories" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Protein">Protein (g)</label>
+                <input asp-for="Protein" type="number" class="form-input" />
+                <span asp-validation-for="Protein" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ImageFile">Menu Image</label>
+                <input asp-for="ImageFile" type="file" accept="image/*" class="form-input" />
+                <span asp-validation-for="ImageFile" class="text-danger"></span>
+            </div>
+
+            <div class="dashboard-actions mt-4">
+                <button type="submit" class="dashboard-btn primary-btn">Save Menu</button>
+                <a asp-action="Index" class="dashboard-btn secondary-btn">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

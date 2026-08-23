@@ -1,0 +1,199 @@
+@{
+    ViewData["Title"]="Live Video Call";
+}
+
+<div class="dashboard-page">
+
+<div class="dashboard-card" style="max-width:1200px;">
+    <span class="dashboard-badge">Live Call</span>
+
+    <h1 class="dashboard-title">
+        Food.sue Video Meeting: Order #@ViewBag.OrderNumber
+    </h1>
+
+    <p class="dashboard-text">
+        Live communication with @ViewBag.OtherSideName
+    </p>
+
+    <p id="callStatus" class="fw-bold text-primary">Waiting for other side...</p>
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <h5>Your Camera</h5>
+            <video id="localVideo" autoplay muted playsinline style="width:100%; height:340px; background:black; border-radius:25px; object-fit:cover;"></video>
+        </div>
+        <div class="col-md-6">
+            <h5>Remote Camera</h5>
+            <video id="remoteVideo" autoplay playsinline style="width:100%; height:340px; background:black; border-radius:25px; object-fit:cover;"></video>
+        </div>
+    </div>
+
+    <div class="dashboard-actions mt-4">
+        <button id="startCallBtn" class="dashboard-btn primary-btn">
+            Start Call
+        </button>
+        <button id="joinCallBtn" class="dashboard-btn secondary-btn">
+            Join
+        </button>
+        <button id="muteMicBtn" class="dashboard-btn secondary-btn">
+            Mute Mic
+        </button>
+        <button id="turnCamOffBtn" class="dashboard-btn secondary-btn">
+            Turn Camera Off
+        </button>
+        <button id="endCallBtn" class="dashboard-btn btn-danger text-white border-0" style="background-color: #dc3545;">
+            End
+        </button>
+    </div>
+</div>
+
+</div>
+
+@section Scripts{
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.7/signalr.min.js"></script>
+
+    <script>
+        const roomId = "order-@ViewBag.OrderId";
+        let localStream;
+        let peerConnection;
+        
+        const localVideo = document.getElementById("localVideo");
+        const remoteVideo = document.getElementById("remoteVideo");
+
+        // Use Google's public STUN server
+        const configuration = { 'iceServers': [{ 'urls': 'stun:stun.l.google.com:19302' }] };
+
+        const connection = new signalR.HubConnectionBuilder()
+            .withUrl("/videoCallHub")
+            .withAutomaticReconnect()
+            .build();
+
+        let isMicMuted = false;
+        let isCamOff = false;
+
+        connection.on("ReceiveOffer", async (offer) => {
+            console.log("Offer received");
+            document.getElementById("callStatus").innerText = "Incoming call... Connecting";
+            if (!peerConnection) {
+                await setupPeerConnection();
+            }
+            await peerConnection.setRemoteDescription(new RTCSessionDescription(JSON.parse(offer)));
+            const answer = await peerConnection.createAnswer();
+            await peerConnection.setLocalDescription(answer);
+            connection.invoke("SendAnswer", roomId, JSON.stringify(peerConnection.localDescription));
+        });
+
+        connection.on("ReceiveAnswer", async (answer) => {
+            console.log("Answer received");
+            document.getElementById("callStatus").innerText = "Connected";
+            if (peerConnection) {
+                await peerConnection.setRemoteDescription(new RTCSessionDescription(JSON.parse(answer)));
+            }
+        });
+
+        connection.on("ReceiveIceCandidate", async (candidate) => {
+            console.log("ICE candidate received");
+            if (peerConnection) {
+                try {
+                    await peerConnection.addIceCandidate(new RTCIceCandidate(JSON.parse(candidate)));
+                } catch (e) {
+                    console.error('Error adding received ice candidate', e);
+                }
+            }
+        });
+
+        async function startSignalR() {
+            try {
+                await connection.start();
+                console.log("SignalR Connected to room: ", roomId);
+                connection.invoke("JoinRoom", roomId);
+            } catch (err) {
+                console.error(err);
+                setTimeout(startSignalR, 5000);
+            }
+        }
+        
+        startSignalR();
+
+        async function getMedia() {
+            if (!localStream) {
+                localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+                localVideo.srcObject = localStream;
+            }
+        }
+
+        async function setupPeerConnection() {
+            await getMedia();
+            peerConnection = new RTCPeerConnection(configuration);
+
+            peerConnection.onicecandidate = event => {
+                if (event.candidate) {
+                    connection.invoke("SendIceCandidate", roomId, JSON.stringify(event.candidate));
+                }
+            };
+
+            peerConnection.ontrack = event => {
+                console.log("Track received");
+                remoteVideo.srcObject = event.streams[0];
+                document.getElementById("callStatus").innerText = "Connected";
+            };
+
+            localStream.getTracks().forEach(track => {
+                peerConnection.addTrack(track, localStream);
+            });
+        }
+
+        document.getElementById("startCallBtn").onclick = async () => {
+            console.log("Starting call...");
+            document.getElementById("callStatus").innerText = "Calling...";
+            await setupPeerConnection();
+            const offer = await peerConnection.createOffer();
+            await peerConnection.setLocalDescription(offer);
+            connection.invoke("SendOffer", roomId, JSON.stringify(peerConnection.localDescription));
+        };
+
+        document.getElementById("joinCallBtn").onclick = async () => {
+            console.log("Joining logic setup (Waiting for offer)");
+            document.getElementById("callStatus").innerText = "Waiting for offer...";
+            // Initialize camera for user to see themselves while waiting
+            await getMedia();
+        };
+
+        document.getElementById("muteMicBtn").onclick = () => {
+            if (localStream) {
+                const audioTrack = localStream.getAudioTracks()[0];
+                if (audioTrack) {
+                    isMicMuted = !isMicMuted;
+                    audioTrack.enabled = !isMicMuted;
+                    document.getElementById("muteMicBtn").innerText = isMicMuted ? "Unmute Mic" : "Mute Mic";
+                }
+            }
+        };
+
+        document.getElementById("turnCamOffBtn").onclick = () => {
+            if (localStream) {
+                const videoTrack = localStream.getVideoTracks()[0];
+                if (videoTrack) {
+                    isCamOff = !isCamOff;
+                    videoTrack.enabled = !isCamOff;
+                    document.getElementById("turnCamOffBtn").innerText = isCamOff ? "Turn Camera On" : "Turn Camera Off";
+                }
+            }
+        };
+
+        document.getElementById("endCallBtn").onclick = () => {
+            if (localStream) {
+                localStream.getTracks().forEach(track => track.stop());
+            }
+            if (peerConnection) {
+                peerConnection.close();
+            }
+            localVideo.srcObject = null;
+            remoteVideo.srcObject = null;
+            peerConnection = null;
+            localStream = null;
+            document.getElementById("callStatus").innerText = "Call ended";
+            console.log("Call ended");
+        };
+    </script>
+}

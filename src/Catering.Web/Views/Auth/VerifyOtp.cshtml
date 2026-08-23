@@ -1,0 +1,67 @@
+@{
+    ViewData["Title"] = "Two-Factor Verification";
+}
+
+<div class="auth-container">
+    <h2>Email Verification</h2>
+
+    <p>
+        We sent a 6-digit verification code to your email.
+        Please enter the code to complete your login.
+    </p>
+
+    @if (TempData["OtpError"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["OtpError"]
+        </div>
+    }
+
+    @if (TempData["OtpInfo"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["OtpInfo"]
+        </div>
+    }
+
+    @inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment Env
+    @if (Env.IsDevelopment() && TempData.Peek("DemoCode") != null)
+    {
+        <div class="alert alert-warning text-center fw-bold mt-3" style="border: 2px dashed #ffc107;">
+            <div class="mb-1 text-muted small">DEMO MODE ACTIVE</div>
+            Demo Verification Code: <span class="fs-4 text-dark">@TempData.Peek("DemoCode")</span>
+            <div class="mt-1 small text-muted">This code is only visible because the app is running in Development environment.</div>
+        </div>
+    }
+
+    <form asp-controller="Auth" asp-action="VerifyOtp" method="post">
+        @Html.AntiForgeryToken()
+
+        <div class="auth-group">
+            <label>Verification Code</label>
+            <input name="otpCode"
+                   class="form-control"
+                   maxlength="6"
+                   placeholder="Enter 6-digit code"
+                   required />
+        </div>
+
+        <button type="submit" class="auth-btn">
+            Verify and Login
+        </button>
+    </form>
+
+    <form asp-controller="Auth" asp-action="ResendOtp" method="post" class="mt-3">
+        @Html.AntiForgeryToken()
+
+        <button type="submit" class="btn btn-link">
+            Resend Code
+        </button>
+    </form>
+
+    <div class="auth-link mt-3">
+        <a asp-controller="Auth" asp-action="Login">
+            Back to Login
+        </a>
+    </div>
+</div>

@@ -1,0 +1,74 @@
+@model List<Catering.Web.ViewModels.CatererDistanceViewModel>
+
+@{
+    ViewData["Title"] = "Caterer Distances";
+    double maxDistanceKm = ViewBag.MaxDistanceKm ?? 20;
+}
+
+<div class="dashboard-page">
+    <div class="dashboard-card">
+        <span class="dashboard-badge">Local Distance Check</span>
+        <h1 class="dashboard-title">Distances to Caterers</h1>
+
+        <p class="dashboard-text">
+            This page calculates straight-line distance locally from saved coordinates.
+            Caterers within @maxDistanceKm km are marked as nearby.
+        </p>
+
+        @if (Model == null || !Model.Any())
+        {
+            <p>No caterers with location data found.</p>
+        }
+        else
+        {
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Caterer</th>
+                        <th>Address</th>
+                        <th>Latitude</th>
+                        <th>Longitude</th>
+                        <th>Distance</th>
+                        <th>Nearby?</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var caterer in Model)
+                    {
+                        <tr>
+                            <td>@caterer.BusinessName</td>
+                            <td>@(string.IsNullOrWhiteSpace(caterer.Address) ? "-" : caterer.Address)</td>
+                            <td>@caterer.Latitude</td>
+                            <td>@caterer.Longitude</td>
+                            <td>@caterer.DistanceKm.ToString("0.0") km</td>
+                            <td>
+                                @if (caterer.IsNearby)
+                                {
+                                    <span class="text-success">Nearby</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">Far</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+
+        <div class="dashboard-actions mt-4">
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="dashboard-btn primary-btn">
+                View Nearby Menus
+            </a>
+
+            <a asp-action="MyLocation"
+               class="dashboard-btn secondary-btn">
+                Edit My Location
+            </a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,101 @@
+@{
+    ViewData["Title"] = "User Dashboard";
+}
+
+<div class="container mt-5">
+    <h1 class="mb-4">Welcome to Food.sue Dashboard</h1>
+
+    <div class="row g-4">
+        <div class="col-md-3">
+            <div class="card p-4 shadow border-0">
+                <h5>Total Orders</h5>
+                <h2>@ViewBag.TotalOrders</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card p-4 shadow border-0">
+                <h5>Total Spent</h5>
+                <h2>@ViewBag.TotalSpent ₺</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card p-4 shadow border-0">
+                <h5>Favorite Meals</h5>
+                <h2>@ViewBag.FavoriteCount</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card p-4 shadow border-0">
+                <h5>Notifications</h5>
+                <h2>@ViewBag.NotificationCount</h2>
+            </div>
+        </div>
+
+        <div class="col-12">
+            <div class="card shadow p-4 border-0">
+                <h4 class="mb-2">Location-based Discovery</h4>
+                <p class="text-muted">
+                    Save coordinates and compare caterer distances using the app's local calculation.
+                    No external maps service is used.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a asp-controller="Location" asp-action="MyLocation" class="btn btn-outline-primary">
+                        Update Location
+                    </a>
+                    <a asp-controller="Location" asp-action="CatererDistances" class="btn btn-outline-secondary">
+                        View Caterer Distances
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12">
+            <div class="card shadow p-4 border-0 mt-2">
+                <h4 class="mb-2">Live Call with Caterer</h4>
+                <p class="text-muted">Orders available for live video calls with your caterer.</p>
+
+                @if (ViewBag.RecentOrders == null || !((List<Catering.Web.Models.Order>)ViewBag.RecentOrders).Any())
+                {
+                    <p>No recent orders available for calling.</p>
+                }
+                else
+                {
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Caterer</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var order in (List<Catering.Web.Models.Order>)ViewBag.RecentOrders)
+                            {
+                                <tr>
+                                    <td>#@order.Id</td>
+                                    <td>@order.CatererProfile.BusinessName</td>
+                                    <td>@order.TotalPrice ₺</td>
+                                    <td>@order.Status</td>
+                                    <td>
+                                        <form asp-controller="VideoCall" asp-action="StartCall" method="post" style="display:inline-block;">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="orderId" value="@order.Id" />
+                                            <button type="submit" class="btn btn-sm btn-outline-success">
+                                                Call Caterer
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+            </div>
+        </div>
+    </div>
+</div>

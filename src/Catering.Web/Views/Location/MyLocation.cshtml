@@ -1,0 +1,106 @@
+@model Catering.Web.ViewModels.LocationViewModel
+
+@{
+    ViewData["Title"] = "My Location";
+}
+
+<div class="dashboard-page">
+    <div class="dashboard-card">
+        <span class="dashboard-badge">Location Settings</span>
+
+        @if (Model.Role == "Caterer")
+        {
+            <h1 class="dashboard-title">Business Location</h1>
+            <p class="dashboard-text">Set your coordinates so customers can see distance-based results.</p>
+        }
+        else
+        {
+            <h1 class="dashboard-title">My Location</h1>
+            <p class="dashboard-text">Set your coordinates to discover nearby caterers.</p>
+        }
+
+        <div class="alert alert-info">
+            Distances are calculated locally from coordinates. This project does not use an external maps API.
+        </div>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">@TempData["Success"]</div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">@TempData["Error"]</div>
+        }
+
+        <form asp-action="MyLocation" method="post">
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" asp-for="Role" />
+
+            <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+            <div class="form-group">
+                <label asp-for="Address">Address</label>
+                <input asp-for="Address" class="form-input" placeholder="Example: Istanbul, Kadikoy" />
+                <span asp-validation-for="Address" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Latitude">Latitude</label>
+                <input asp-for="Latitude" id="Latitude" type="number" step="0.000001" class="form-input" placeholder="41.0082" />
+                <span asp-validation-for="Latitude" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Longitude">Longitude</label>
+                <input asp-for="Longitude" id="Longitude" type="number" step="0.000001" class="form-input" placeholder="28.9784" />
+                <span asp-validation-for="Longitude" class="text-danger"></span>
+            </div>
+
+            <div class="food-card mt-4">
+                <h5>Use Browser Location</h5>
+                <p>This uses the browser's built-in geolocation permission and does not call a maps provider.</p>
+                <button type="button" onclick="getCurrentLocation()" class="dashboard-btn secondary-btn">
+                    Use My Current Location
+                </button>
+            </div>
+
+            <div class="food-card mt-3">
+                <h5>Demo Coordinates</h5>
+                <p><strong>Istanbul:</strong> Latitude 41.0082, Longitude 28.9784</p>
+                <p><strong>Nearby Caterer Example:</strong> Latitude 41.0150, Longitude 28.9790</p>
+                <p><strong>Ankara:</strong> Latitude 39.9208, Longitude 32.8541</p>
+            </div>
+
+            <div class="dashboard-actions mt-4">
+                <button type="submit" class="dashboard-btn primary-btn">Save Location</button>
+
+                @if (User.IsInRole("User"))
+                {
+                    <a asp-action="CatererDistances" class="dashboard-btn secondary-btn">
+                        View Caterer Distances
+                    </a>
+                }
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        function getCurrentLocation() {
+            navigator.geolocation.getCurrentPosition(
+                function (position) {
+                    document.getElementById("Latitude").value = position.coords.latitude.toFixed(6);
+                    document.getElementById("Longitude").value = position.coords.longitude.toFixed(6);
+                },
+                function () {
+                    alert("Location permission was denied.");
+                }
+            );
+        }
+    </script>
+}

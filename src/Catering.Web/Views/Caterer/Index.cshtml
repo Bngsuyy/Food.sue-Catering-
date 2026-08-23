@@ -1,0 +1,190 @@
+@using Catering.Web.Models
+
+@{
+    ViewData["Title"] = "Caterer Dashboard";
+
+    var recentOrders = ViewBag.RecentOrders as List<Order> ?? new List<Order>();
+    var topMenuItems = ViewBag.TopMenuItems as List<string> ?? new List<string>();
+}
+
+<div class="dashboard-page">
+    <div class="dashboard-card">
+        <span class="dashboard-badge">Food.sue Caterer Panel</span>
+
+        <h1 class="dashboard-title">Caterer Dashboard</h1>
+
+        <p class="dashboard-text">
+            Welcome, @ViewBag.BusinessName. Track your menus, orders, ratings, and simulated revenue.
+        </p>
+
+        @* Statistics cards *@
+        <div class="row mt-4">
+            <div class="col-md-4 mb-3">
+                <div class="food-card">
+                    <h5>Total Menu Items</h5>
+                    <p>@ViewBag.TotalMenus</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <div class="food-card">
+                    <h5>Available Items</h5>
+                    <p>@ViewBag.AvailableMenus</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <div class="food-card">
+                    <h5>Total Received Orders</h5>
+                    <p>@ViewBag.TotalReceivedOrders</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <div class="food-card">
+                    <h5>Pending Orders</h5>
+                    <p>@ViewBag.PendingOrders</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <div class="food-card">
+                    <h5>Completed Orders</h5>
+                    <p>@ViewBag.CompletedOrders</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <div class="food-card">
+                    <h5>Revenue Simulation</h5>
+                    <p>@ViewBag.TotalRevenue ₺</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <div class="food-card">
+                    <h5>Average Rating</h5>
+                    <p>
+                        ⭐ @ViewBag.AverageCatererRating / 5
+                    </p>
+                    <small>@ViewBag.TotalRatingCount ratings</small>
+                </div>
+            </div>
+        </div>
+
+        @* Quick actions *@
+        <div class="dashboard-actions mt-4 mb-4">
+            <a asp-action="CreateMenu" class="dashboard-btn primary-btn">
+                Create New Menu Item
+            </a>
+
+            <a asp-action="MyMenus" class="dashboard-btn secondary-btn">
+                View My Menus
+            </a>
+
+            <a asp-action="ReceivedOrders" class="dashboard-btn secondary-btn">
+                Received Orders
+            </a>
+
+            <a asp-controller="Location" asp-action="MyLocation" class="dashboard-btn secondary-btn">
+                Business Location
+            </a>
+        </div>
+
+        @* Top menu items *@
+        <div class="food-card mt-4">
+            <h4>Most Ordered Items</h4>
+
+            @if (!topMenuItems.Any())
+            {
+                <p>No order data yet.</p>
+            }
+            else
+            {
+                <ul>
+                    @foreach (var item in topMenuItems)
+                    {
+                        <li>@item</li>
+                    }
+                </ul>
+            }
+        </div>
+
+        @* Recent orders *@
+        <div class="food-card mt-4">
+            <h4>Recent Orders</h4>
+
+            @if (!recentOrders.Any())
+            {
+                <p>No recent orders yet.</p>
+            }
+            else
+            {
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Items</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var order in recentOrders)
+                        {
+                            <tr>
+                                <td>#@order.Id</td>
+                                <td>@order.User.FullName</td>
+                                <td>@order.OrderItems.Count</td>
+                                <td>@order.TotalPrice ₺</td>
+                                <td>@order.Status</td>
+                                <td>@order.CreatedAt.ToString("dd.MM.yyyy HH:mm")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+
+        @* Live calls *@
+        <div class="food-card mt-4">
+            <h4>Live Call Availability</h4>
+            <p class="text-muted">Orders available for live video calls.</p>
+            @if (!recentOrders.Any())
+            {
+                <p>No recent orders available for calling.</p>
+            }
+            else
+            {
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var order in recentOrders)
+                        {
+                            <tr>
+                                <td>#@order.Id</td>
+                                <td>@order.User.FullName</td>
+                                <td>@order.TotalPrice ₺</td>
+                                <td>@order.Status</td>
+                                <td>
+                                    <a asp-controller="VideoCall" asp-action="Room" asp-route-orderId="@order.Id" class="btn btn-sm btn-outline-success">Join Call</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+</div>

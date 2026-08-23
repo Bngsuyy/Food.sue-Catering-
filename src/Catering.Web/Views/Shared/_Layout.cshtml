@@ -1,0 +1,220 @@
+@using System.Security.Claims
+@inject Catering.Web.Data.AppDbContext Db
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Food.sue</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+
+<body>
+<header>
+    <nav class="navbar navbar-expand-lg custom-navbar">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand brand-logo" asp-controller="Home" asp-action="Index">Food.sue</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-4 me-auto align-items-lg-center gap-lg-2">
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Home" asp-action="Index">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Home" asp-action="Index" asp-fragment="menu-section">Menu</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Home" asp-action="Index" asp-fragment="category-section">Categories</a>
+                    </li>
+
+                    @if (User.Identity != null && User.Identity.IsAuthenticated)
+                    {
+                        if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Admin" asp-action="Index">Admin Dashboard</a>
+                            </li>
+                        }
+                        else if (User.IsInRole("Caterer"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Caterer" asp-action="Index">Caterer Dashboard</a>
+                            </li>
+                        }
+                        else if (User.IsInRole("User"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Home" asp-action="UserDashboard">User Dashboard</a>
+                            </li>
+                        }
+                    }
+                </ul>
+
+                <div class="d-flex align-items-center gap-2 auth-buttons">
+                    @if (User.Identity != null && User.Identity.IsAuthenticated)
+                    {
+                        var uid = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+
+                        var notificationCount = Db.Notifications
+                            .Count(x => x.UserId == uid && !x.IsRead);
+
+                        <a asp-controller="Notification"
+                           asp-action="Index"
+                           class="position-relative text-decoration-none me-3"
+                           style="font-size:24px;">
+                            🔔
+
+                            @if (notificationCount > 0)
+                            {
+                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                    @notificationCount
+                                </span>
+                            }
+                        </a>
+
+                        <span class="nav-user">Hello, @User.Identity.Name</span>
+
+                        <form asp-controller="Auth" asp-action="Logout" method="post" style="display:inline;">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="login-btn border-0">Logout</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <a asp-controller="Auth" asp-action="Login" class="login-btn">Login</a>
+                        <a asp-controller="Auth" asp-action="Register" class="register-btn">Register</a>
+                    }
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<div class="page-wrapper">
+    <aside class="sidebar">
+        <h5 class="sidebar-title">Browse</h5>
+
+        <ul class="sidebar-links">
+            <li>
+                <a asp-controller="Home" asp-action="Index" asp-fragment="menu-section">Available Menus</a>
+            </li>
+
+            <li>
+                <a asp-controller="Home" asp-action="Index" asp-fragment="category-section">Categories</a>
+            </li>
+
+            @if (User.Identity != null && User.Identity.IsAuthenticated)
+            {
+                <li>
+                    <a asp-controller="Account" asp-action="Settings">Account Settings</a>
+                </li>
+
+                <li>
+                    <a asp-controller="Notification" asp-action="Index">Notifications</a>
+                </li>
+
+                if (User.IsInRole("User"))
+                {
+                    <li>
+                        <a asp-controller="Cart" asp-action="Index">My Cart</a>
+                    </li>
+
+                    <li>
+                        <a asp-controller="Orders" asp-action="MyOrders">My Orders</a>
+                    </li>
+
+                    <li>
+                        <a asp-controller="Location" asp-action="MyLocation">My Location</a>
+                    </li>
+
+                    <li>
+                        <a asp-controller="Location" asp-action="CatererDistances">Caterer Distances</a>
+                    </li>
+                }
+                else if (User.IsInRole("Caterer"))
+                {
+                    <li>
+                        <a asp-controller="Caterer" asp-action="Index">Caterer Dashboard</a>
+                    </li>
+
+                    <li>
+                        <a asp-controller="Caterer" asp-action="CreateMenu">Create Menu Item</a>
+                    </li>
+
+                    <li>
+                        <a asp-controller="Caterer" asp-action="MyMenus">My Menus</a>
+                    </li>
+
+                    <li>
+                        <a asp-controller="Caterer" asp-action="ReceivedOrders">Received Orders</a>
+                    </li>
+
+                    <li>
+                        <a asp-controller="Location" asp-action="MyLocation">Business Location</a>
+                    </li>
+                }
+                else if (User.IsInRole("Admin"))
+                {
+                    <li>
+                        <a asp-controller="Admin" asp-action="Index">Admin Dashboard</a>
+                    </li>
+
+                    <li>
+                        <a asp-controller="Admin" asp-action="Users">Users</a>
+                    </li>
+
+                    <li>
+                        <a asp-controller="Admin" asp-action="Orders">Orders</a>
+                    </li>
+
+                    <li>
+                        <a asp-controller="Admin" asp-action="Logs">System Logs</a>
+                    </li>
+                }
+            }
+            else
+            {
+                <li>
+                    <a asp-controller="Auth" asp-action="Login">Login to Order</a>
+                </li>
+
+                <li>
+                    <a asp-controller="Auth" asp-action="Register">Register</a>
+                </li>
+            }
+        </ul>
+    </aside>
+
+    <main class="content-area">
+        <div class="container-fluid py-4">
+            @RenderBody()
+        </div>
+    </main>
+</div>
+
+<footer class="custom-footer">
+    <div class="container-fluid px-4 py-3 d-flex justify-content-between flex-wrap">
+        <span>© 2026 Food.sue</span>
+        <span>Modern Catering Marketplace</span>
+    </div>
+</footer>
+
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<partial name="_Chatbot" />
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

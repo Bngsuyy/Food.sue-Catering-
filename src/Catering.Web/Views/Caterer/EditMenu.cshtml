@@ -1,0 +1,100 @@
+@model Catering.Web.ViewModels.EditMenuViewModel
+@using Catering.Web.Models
+
+@{
+    ViewData["Title"] = "Edit Menu";
+}
+
+<div class="dashboard-page">
+    <div class="dashboard-card">
+        <span class="dashboard-badge">Menu Management</span>
+        <h1 class="dashboard-title">Edit Menu Item</h1>
+        <p class="dashboard-text">Update your catering menu item information.</p>
+
+        <form asp-action="EditMenu" method="post" enctype="multipart/form-data">
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="ExistingImagePath" />
+
+            <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+            @if (!string.IsNullOrWhiteSpace(Model.ExistingImagePath))
+            {
+                <div class="form-group">
+                    <label>Current Image</label>
+                    <div>
+                        <img src="@Model.ExistingImagePath"
+                             alt="@Model.Name"
+                             style="width:160px;height:110px;object-fit:contain;background-color:transparent;border-radius:14px;" />
+                    </div>
+                </div>
+            }
+
+            <div class="form-group">
+                <label asp-for="Name">Name</label>
+                <input asp-for="Name" class="form-input" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Price">Price</label>
+                <input asp-for="Price" type="number" step="0.01" class="form-input" />
+                <span asp-validation-for="Price" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Description">Description</label>
+                <textarea asp-for="Description" class="form-input"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Category">Category</label>
+                <select asp-for="Category"
+                        class="form-input"
+                        asp-items="Html.GetEnumSelectList<MenuCategory>()">
+                    <option value="">Select category</option>
+                </select>
+                <span asp-validation-for="Category" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Calories">Calories</label>
+                <input asp-for="Calories" type="number" class="form-input" />
+                <span asp-validation-for="Calories" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Protein">Protein (g)</label>
+                <input asp-for="Protein" type="number" class="form-input" />
+                <span asp-validation-for="Protein" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="IsAvailable">Availability</label>
+                <select asp-for="IsAvailable" class="form-input">
+                    <option value="true">Available</option>
+                    <option value="false">Not Available</option>
+                </select>
+                <span asp-validation-for="IsAvailable" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ImageFile">Upload New Image</label>
+                <input asp-for="ImageFile" type="file" accept="image/*" class="form-input" />
+                <small>Leave empty to keep current image.</small>
+                <span asp-validation-for="ImageFile" class="text-danger"></span>
+            </div>
+
+            <div class="dashboard-actions mt-4">
+                <button type="submit" class="dashboard-btn primary-btn">Save Changes</button>
+                <a asp-action="MyMenus" class="dashboard-btn secondary-btn">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

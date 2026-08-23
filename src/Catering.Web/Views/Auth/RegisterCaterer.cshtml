@@ -1,0 +1,70 @@
+@model Catering.Web.ViewModels.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="auth-container">
+    <h2>Register as Caterer</h2>
+
+    <form asp-controller="Auth" asp-action="RegisterCaterer" method="post">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+        <div class="auth-group">
+            <label asp-for="FullName">Full Name</label>
+            <input asp-for="FullName" class="form-control" />
+            <span asp-validation-for="FullName" class="text-danger"></span>
+        </div>
+
+        <div class="auth-group">
+            <label asp-for="Email">Email</label>
+            <input asp-for="Email" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="auth-group">
+            <label asp-for="Password">Password</label>
+            <input asp-for="Password" type="password" class="form-control" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+
+        <div class="auth-group">
+            <label asp-for="ConfirmPassword">Confirm Password</label>
+            <input asp-for="ConfirmPassword" type="password" class="form-control" />
+            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+        </div>
+
+        <!-- Role is forced to Caterer in backend -->
+
+        <div class="auth-group">
+            <label asp-for="BusinessName">Business Name</label>
+            <input asp-for="BusinessName" class="form-control" />
+            <small>Required only for caterer accounts.</small>
+            <span asp-validation-for="BusinessName" class="text-danger"></span>
+        </div>
+
+        <div class="auth-group">
+            <label asp-for="PhoneNumber">Phone Number</label>
+            <input asp-for="PhoneNumber" class="form-control" />
+            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+        </div>
+
+        <div class="auth-group">
+            <label asp-for="Address">Address</label>
+            <input asp-for="Address" class="form-control" />
+            <span asp-validation-for="Address" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="auth-btn">Register</button>
+    </form>
+
+    <div class="auth-link">
+        <a asp-controller="Auth" asp-action="Login">Already have an account? Login</a><br/>
+        <a asp-controller="Auth" asp-action="Register">Register as a normal User</a>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

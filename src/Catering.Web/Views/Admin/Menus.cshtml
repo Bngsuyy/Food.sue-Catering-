@@ -1,0 +1,24 @@
+@model List<Catering.Web.Models.MenuItem>
+
+<h2>Menus</h2>
+
+<table class="table">
+    <tr>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var m in Model)
+    {
+        <tr>
+            <td>@m.Name</td>
+            <td>@m.Price ₺</td>
+            <td>
+                <a asp-action="DeleteMenu" asp-route-id="@m.Id" class="btn btn-danger">
+                    Delete
+                </a>
+            </td>
+        </tr>
+    }
+</table>

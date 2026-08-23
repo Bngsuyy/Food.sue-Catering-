@@ -1,0 +1,77 @@
+@model List<Catering.Web.Models.Order>
+
+@{
+    ViewData["Title"] = "My Orders";
+}
+
+<div class="dashboard-page">
+    <div class="dashboard-card">
+        <span class="dashboard-badge">Order History</span>
+        <h1 class="dashboard-title">My Orders</h1>
+        <p class="dashboard-text">Track your previous catering purchases and order details.</p>
+
+        @if (Model == null || !Model.Any())
+        {
+            <p>You have no orders yet.</p>
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="dashboard-btn primary-btn">
+                Browse Menu
+            </a>
+        }
+        else
+        {
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Caterer</th>
+                        <th>Total Price</th>
+                        <th>Status</th>
+                        <th>Payment</th>
+                        <th>Date</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var order in Model)
+                    {
+                        <tr>
+                            <td>#@order.Id</td>
+
+                            <td>
+                                @order.CatererProfile.BusinessName
+                            </td>
+
+                            <td>
+                                @order.TotalPrice ₺
+                            </td>
+
+                            <td>
+                                @order.Status
+                            </td>
+
+                            <td>
+                                @order.PaymentStatus
+                            </td>
+
+                            <td>
+                                @order.CreatedAt.ToString("dd.MM.yyyy HH:mm")
+                            </td>
+
+                            <td>
+                                <a asp-action="Details"
+                                   asp-route-id="@order.Id"
+                                   class="btn btn-sm btn-outline-dark">
+                                    View Details
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>

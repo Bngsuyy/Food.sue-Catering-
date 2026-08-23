@@ -1,0 +1,39 @@
+# .NET build output
+**/bin/
+**/obj/
+artifacts/
+
+# Visual Studio and editors
+.vs/
+.vscode/
+.idea/
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.csproj.lscache
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+**/appsettings.Local.json
+**/appsettings.*.local.json
+
+# Runtime-generated content
+**/wwwroot/documents/
+**/wwwroot/images/menu/
+
+# Databases, logs and test output
+*.db
+*.db-shm
+*.db-wal
+*.log
+TestResults/
+coverage/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini

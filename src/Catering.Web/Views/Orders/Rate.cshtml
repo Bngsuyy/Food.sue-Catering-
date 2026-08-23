@@ -1,0 +1,45 @@
+@model Catering.Web.Models.Rating
+
+@{
+    ViewData["Title"] = "Rate Order";
+}
+
+<h2>Rate Your Order</h2>
+
+<form asp-action="Rate" method="post">
+    <input type="hidden" asp-for="OrderId" />
+    <input type="hidden" asp-for="MenuItemId" />
+
+    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+    <div class="mb-3">
+        <label>Menu Rating</label>
+        <select asp-for="MenuRating" class="form-control">
+            <option value="">Select</option>
+            <option value="1">1 - Very Bad</option>
+            <option value="2">2 - Bad</option>
+            <option value="3">3 - Average</option>
+            <option value="4">4 - Good</option>
+            <option value="5">5 - Excellent</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Caterer Rating</label>
+        <select asp-for="CatererRating" class="form-control">
+            <option value="">Select</option>
+            <option value="1">1 - Very Bad</option>
+            <option value="2">2 - Bad</option>
+            <option value="3">3 - Average</option>
+            <option value="4">4 - Good</option>
+            <option value="5">5 - Excellent</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Comment</label>
+        <textarea asp-for="Comment" class="form-control"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-dark">Submit Rating</button>
+</form>

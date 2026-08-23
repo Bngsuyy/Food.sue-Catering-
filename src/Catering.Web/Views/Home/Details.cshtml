@@ -1,0 +1,213 @@
+@model Catering.Web.Models.MenuItem
+
+@{
+    ViewData["Title"] = "Menu Details";
+
+    double averageMenuRating = ViewBag.AverageMenuRating ?? 0;
+    int menuRatingCount = ViewBag.MenuRatingCount ?? 0;
+    double averageCatererRating = ViewBag.AverageCatererRating ?? 0;
+    bool isFavorite = ViewBag.IsFavorite ?? false;
+}
+
+<div class="dashboard-page">
+    <div class="dashboard-card">
+        <span class="dashboard-badge">Menu Details</span>
+
+        <div class="row g-4">
+            <div class="col-md-5">
+                @if (!string.IsNullOrWhiteSpace(Model.ImagePath))
+                {
+                    <img src="@Model.ImagePath"
+                         alt="@Model.Name"
+                         style="width:100%;height:320px;object-fit:contain;background-color:transparent;border-radius:18px;" />
+                }
+            </div>
+
+            <div class="col-md-7">
+                <h1 class="dashboard-title">@Model.Name</h1>
+
+                <p class="dashboard-text">@Model.Description</p>
+
+                <p><strong>Caterer:</strong> @Model.CatererProfile.BusinessName</p>
+                <p><strong>Category:</strong> @Model.Category</p>
+                <p><strong>Base Price:</strong> @Model.Price ₺</p>
+
+                @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("User"))
+                {
+                    <form asp-controller="Favorite"
+                          asp-action="ToggleMenu"
+                          method="post"
+                          class="mb-3">
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden"
+                               name="menuItemId"
+                               value="@Model.Id" />
+
+                        <button type="submit"
+                                class="btn @(isFavorite ? "btn-danger" : "btn-outline-danger")">
+                            @(isFavorite ? "❤ Saved Meal" : "♡ Save Meal")
+                        </button>
+                    </form>
+                }
+
+                @if (Model.Calories.HasValue)
+                {
+                    <p><strong>Calories:</strong> @Model.Calories.Value kcal</p>
+                }
+
+                @if (Model.Protein.HasValue)
+                {
+                    <p><strong>Protein:</strong> @Model.Protein.Value g</p>
+                }
+
+                @if (menuRatingCount > 0)
+                {
+                    <p>Menu Rating: ⭐ @averageMenuRating.ToString("0.0") / 5 (@menuRatingCount reviews)</p>
+                    <p>Caterer Rating: ⭐ @averageCatererRating.ToString("0.0") / 5</p>
+                }
+                else
+                {
+                    <p class="text-muted">No ratings yet.</p>
+                }
+
+                @if (Model.MenuItemTags != null && Model.MenuItemTags.Any())
+                {
+                    <div class="category-chips mt-3">
+                        @foreach (var tag in Model.MenuItemTags)
+                        {
+                            <span class="chip">@tag.MenuTag.Name</span>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+
+        <hr />
+
+        @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("User"))
+        {
+            <form asp-controller="Cart" asp-action="AddToCart" method="post">
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" name="menuItemId" value="@Model.Id" />
+
+                <h3>Customize Your Order</h3>
+
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger">@TempData["Error"]</div>
+                }
+
+                @if (Model.CustomizationGroups == null || !Model.CustomizationGroups.Any())
+                {
+                    <p>No customization options defined for this item.</p>
+                }
+                else
+                {
+                    @foreach (var group in Model.CustomizationGroups)
+                    {
+                        <div class="food-card mb-3">
+                            <h5>@group.Name</h5>
+                            <p class="text-muted">
+                                Type: @group.SelectionType |
+                                Required: @(group.IsRequired ? "Yes" : "No") |
+                                Min: @group.MinSelection |
+                                Max: @group.MaxSelection
+                            </p>
+
+                            @if (group.Options == null || !group.Options.Any())
+                            {
+                                <p>No options available.</p>
+                            }
+                            else
+                            {
+                                @foreach (var option in group.Options)
+                                {
+                                    <div class="form-check">
+                                        @if (group.SelectionType == "Single")
+                                        {
+                                            <input class="form-check-input"
+                                                   type="radio"
+                                                   name="selectedOptionIds"
+                                                   value="@option.Id"
+                                                   id="option_@option.Id"
+                                                   @(option.IsDefault ? "checked" : "") />
+                                        }
+                                        else
+                                        {
+                                            <input class="form-check-input"
+                                                   type="checkbox"
+                                                   name="selectedOptionIds"
+                                                   value="@option.Id"
+                                                   id="option_@option.Id"
+                                                   @(option.IsDefault ? "checked" : "") />
+                                        }
+
+                                        <label class="form-check-label" for="option_@option.Id">
+                                            @option.Name
+                                            @if (option.PriceModifier != 0)
+                                            {
+                                                <span>(+@option.PriceModifier ₺)</span>
+                                            }
+                                        </label>
+                                    </div>
+                                }
+                            }
+                        </div>
+                    }
+                }
+
+                <div class="form-group mt-3">
+                    <label>Number of Guests (per package)</label>
+                    <input type="number"
+                           name="guestCount"
+                           value="1"
+                           min="1"
+                           max="1000"
+                           class="form-input"
+                           style="max-width:160px; margin-bottom:15px;" />
+                </div>
+
+                <div class="form-group mt-3">
+                    <label>Quantity (Number of packages)</label>
+                    <input type="number"
+                           name="quantity"
+                           value="1"
+                           min="1"
+                           max="100"
+                           class="form-input"
+                           style="max-width:160px;" />
+                </div>
+
+                <div class="dashboard-actions mt-4">
+                    <button type="submit" class="dashboard-btn primary-btn">
+                        Add to Cart
+                    </button>
+
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       class="dashboard-btn secondary-btn">
+                        Back to Menu
+                    </a>
+                </div>
+            </form>
+        }
+        else
+        {
+            <div class="dashboard-actions mt-4">
+                <a asp-controller="Auth"
+                   asp-action="Login"
+                   class="dashboard-btn primary-btn">
+                    Login to Order
+                </a>
+
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="dashboard-btn secondary-btn">
+                    Back to Menu
+                </a>
+            </div>
+        }
+    </div>
+</div>

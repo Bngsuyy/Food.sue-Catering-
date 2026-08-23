@@ -1,0 +1,125 @@
+@model Catering.Web.Models.Order
+
+@{
+    ViewData["Title"] = "Received Order Details";
+}
+
+<div class="dashboard-page">
+    <div class="dashboard-card">
+        <span class="dashboard-badge">Order Details</span>
+        <h1 class="dashboard-title">Order #@Model.Id</h1>
+
+        <p class="dashboard-text">
+            Review customer order details, selected menu items, and customization choices.
+        </p>
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">@TempData["Error"]</div>
+        }
+
+        <div class="food-card mb-4">
+            <p><strong>Customer:</strong> @Model.User.FullName</p>
+            <p><strong>Email:</strong> @Model.User.Email</p>
+            <p><strong>Order Date:</strong> @Model.CreatedAt.ToString("dd.MM.yyyy HH:mm")</p>
+            <p><strong>Status:</strong> @Model.Status</p>
+            <p><strong>Payment Status:</strong> @Model.PaymentStatus</p>
+            <p><strong>Total:</strong> @Model.TotalPrice ₺</p>
+        </div>
+
+        <div class="food-card mb-4">
+            <h4>Update Order Status</h4>
+
+            <form asp-action="UpdateOrderStatus" method="post">
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" name="id" value="@Model.Id" />
+
+                <div class="form-group">
+                    <label>Status</label>
+                    <select name="status" class="form-input">
+                        <option value="Pending" selected="@(Model.Status == "Pending")">Pending</option>
+                        <option value="Paid" selected="@(Model.Status == "Paid")">Paid</option>
+                        <option value="Preparing" selected="@(Model.Status == "Preparing")">Preparing</option>
+                        <option value="Completed" selected="@(Model.Status == "Completed")">Completed</option>
+                        <option value="Cancelled" selected="@(Model.Status == "Cancelled")">Cancelled</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="dashboard-btn primary-btn mt-2">
+                    Update Status
+                </button>
+            </form>
+        </div>
+
+        <h3>Ordered Items</h3>
+
+        @if (Model.OrderItems == null || !Model.OrderItems.Any())
+        {
+            <p>No order items found.</p>
+        }
+        else
+        {
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Menu Item</th>
+                        <th>Base Price</th>
+                        <th>Customizations</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model.OrderItems)
+                    {
+                        <tr>
+                            <td>
+                                <strong>@item.MenuItemNameSnapshot</strong>
+                            </td>
+
+                            <td>@item.UnitPrice ₺</td>
+
+                            <td>
+                                @if (item.Customizations != null && item.Customizations.Any())
+                                {
+                                    <ul class="mb-0">
+                                        @foreach (var customization in item.Customizations)
+                                        {
+                                            <li>
+                                                @customization.OptionNameSnapshot
+                                                @if (customization.PriceModifierSnapshot != 0)
+                                                {
+                                                    <span>(+@customization.PriceModifierSnapshot ₺)</span>
+                                                }
+                                            </li>
+                                        }
+                                    </ul>
+
+                                    <small>
+                                        Customization Total: @item.CustomizationTotal ₺
+                                    </small>
+                                }
+                                else
+                                {
+                                    <span>No customization</span>
+                                }
+                            </td>
+
+                            <td>@item.Quantity</td>
+
+                            <td>@item.Subtotal ₺</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+
+        <div class="dashboard-actions mt-4">
+            <a asp-action="ReceivedOrders" class="dashboard-btn secondary-btn">
+                Back to Received Orders
+            </a>
+        </div>
+    </div>
+</div>

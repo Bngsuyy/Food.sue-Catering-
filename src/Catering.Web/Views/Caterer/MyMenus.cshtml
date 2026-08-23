@@ -1,0 +1,105 @@
+@model List<Catering.Web.Models.MenuItem>
+
+@{
+    ViewData["Title"] = "My Menus";
+}
+
+<div class="dashboard-page">
+    <div class="dashboard-card">
+        <span class="dashboard-badge">Menu Management</span>
+        <h1 class="dashboard-title">My Menu Items</h1>
+        <p class="dashboard-text">Manage the menu items created by your catering business.</p>
+
+        <div class="dashboard-actions mb-4">
+            <a asp-action="CreateMenu" class="dashboard-btn primary-btn">Create New Menu Item</a>
+        </div>
+
+        @if (Model == null || !Model.Any())
+        {
+            <p>No menu items yet.</p>
+        }
+        else
+        {
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Image</th>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Calories</th>
+                        <th>Protein</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                @if (!string.IsNullOrWhiteSpace(item.ImagePath))
+                                {
+                                    <img src="@item.ImagePath"
+                                         alt="@item.Name"
+                                         style="width:80px;height:60px;object-fit:contain;background-color:transparent;border-radius:10px;" />
+                                }
+                                else
+                                {
+                                    <span>No image</span>
+                                }
+                            </td>
+
+                            <td>@item.Name</td>
+                            <td>@item.Category</td>
+                            <td>@item.Price ₺</td>
+                            <td>@(item.Calories.HasValue ? $"{item.Calories.Value} kcal" : "-")</td>
+                            <td>@(item.Protein.HasValue ? $"{item.Protein.Value} g" : "-")</td>
+                            <td>@(item.IsAvailable ? "Available" : "Not Available")</td>
+
+                            <td>
+                                <a asp-action="EditMenu"
+                                   asp-route-id="@item.Id"
+                                   class="btn btn-sm btn-outline-dark">
+                                    Edit
+                                </a>
+
+                                <a asp-action="ManageCustomizations"
+                                   asp-route-id="@item.Id"
+                                   class="btn btn-sm btn-outline-primary">
+                                    Manage Options
+                                </a>
+
+                                @if (item.IsAvailable)
+                                {
+                                    <form asp-action="DeactivateMenu"
+                                          asp-route-id="@item.Id"
+                                          method="post"
+                                          style="display:inline;">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm btn-warning">
+                                            Deactivate
+                                        </button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <form asp-action="ActivateMenu"
+                                          asp-route-id="@item.Id"
+                                          method="post"
+                                          style="display:inline;">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm btn-success">
+                                            Activate
+                                        </button>
+                                    </form>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>

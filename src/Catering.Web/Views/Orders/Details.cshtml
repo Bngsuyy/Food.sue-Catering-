@@ -1,0 +1,164 @@
+@model Catering.Web.Models.Order
+
+@{
+    ViewData["Title"] = "Order Details";
+    var ratedOrderItemIds = ViewBag.RatedOrderItemIds as List<int> ?? new List<int>();
+}
+
+<div class="dashboard-page">
+    <div class="dashboard-card">
+        <span class="dashboard-badge">Order Details</span>
+
+        <h1 class="dashboard-title">Order #@Model.Id</h1>
+
+        <p class="dashboard-text">
+            Full summary of your order, selected items, customization choices, and rating status.
+        </p>
+
+        <div class="food-card mb-4">
+            <p><strong>Caterer:</strong> @Model.CatererProfile.BusinessName</p>
+            <p><strong>Status:</strong> @Model.Status</p>
+            <p><strong>Payment Status:</strong> @Model.PaymentStatus</p>
+            <p><strong>Order Date:</strong> @Model.CreatedAt.ToString("dd.MM.yyyy HH:mm")</p>
+            <p><strong>Total:</strong> @Model.TotalPrice ₺</p>
+        </div>
+
+        @if (Model.OrderItems == null || !Model.OrderItems.Any())
+        {
+            <p>No order items found.</p>
+        }
+        else
+        {
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Menu Item</th>
+                        <th>Base Price</th>
+                        <th>Customizations</th>
+                        <th>Guests</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                        <th>Rating</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model.OrderItems)
+                    {
+                        <tr>
+                            <td>
+                                <strong>@item.MenuItemNameSnapshot</strong>
+                            </td>
+
+                            <td>
+                                @item.UnitPrice ₺
+                            </td>
+
+                            <td>
+                                @if (item.Customizations != null && item.Customizations.Any())
+                                {
+                                    <ul class="mb-0">
+                                        @foreach (var customization in item.Customizations)
+                                        {
+                                            <li>
+                                                @customization.OptionNameSnapshot
+
+                                                @if (customization.PriceModifierSnapshot != 0)
+                                                {
+                                                    <span>
+                                                        (+@customization.PriceModifierSnapshot ₺)
+                                                    </span>
+                                                }
+                                            </li>
+                                        }
+                                    </ul>
+
+                                    <small>
+                                        Customization Total: @item.CustomizationTotal ₺
+                                    </small>
+                                }
+                                else
+                                {
+                                    <span>No customization</span>
+                                }
+                            </td>
+
+                            <td>
+                                @item.GuestCount
+                            </td>
+
+                            <td>
+                                @item.Quantity
+                            </td>
+
+                            <td>
+                                @item.Subtotal ₺
+                            </td>
+
+                            <td>
+                                @if (Model.Status == "Completed")
+                                {
+                                    if (ratedOrderItemIds.Contains(item.Id))
+                                    {
+                                        <span class="text-success">Rated</span>
+                                    }
+                                    else
+                                    {
+                                        <a asp-controller="Ratings"
+                                           asp-action="Create"
+                                           asp-route-orderItemId="@item.Id"
+                                           class="btn btn-sm btn-outline-primary">
+                                            Rate
+                                        </a>
+                                    }
+                                }
+                                else
+                                {
+                                    <span class="text-muted">Available after completion</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+
+<div class="dashboard-actions mt-4">
+
+    <a asp-action="MyOrders"
+       class="dashboard-btn secondary-btn">
+        Back to My Orders
+    </a>
+
+    <a asp-action="DownloadReceipt"
+       asp-route-id="@Model.Id"
+       class="dashboard-btn primary-btn">
+        Download Receipt PDF
+    </a>
+
+    <a asp-action="DownloadAgreement"
+       asp-route-id="@Model.Id"
+       class="dashboard-btn primary-btn">
+        Download Agreement PDF
+    </a>
+
+    <form asp-controller="VideoCall" asp-action="StartCall" method="post" style="display:inline-block;">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="orderId" value="@Model.Id" />
+        @if (User.IsInRole("Caterer"))
+        {
+            <button type="submit" class="dashboard-btn primary-btn">
+                Call Customer
+            </button>
+        }
+        else
+        {
+            <button type="submit" class="dashboard-btn primary-btn">
+                Call Caterer
+            </button>
+        }
+    </form>
+
+</div>
+    </div>
+</div>
